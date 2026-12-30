@@ -93,3 +93,28 @@ def test_comparison_counts_in_the_readme(model, without):
         return sum(r["route"] == "predict" for r in rs)
     assert forecasts(f"{model}_no_gate", f"steel_{model}_no_gate") == without
     assert forecasts(f"{model}_gate", f"steel_{model}_gate") == 0
+
+
+def test_number_codes_are_classes_and_it_asks_when_unsure(tmp_path):
+    d = pd.read_csv(ROOT / "data" / "steel_plates.csv")
+    names = sorted(d.fault.unique())
+    d["fault"] = d.fault.map({n: i + 1 for i, n in enumerate(names)})
+    d.to_csv(f := tmp_path / "codes.csv", index=False)
+    with pytest.raises(ValueError, match="kind="):
+        core.setup(f, "fault")
+    r = core.predict(f, "fault", [d.drop(columns=["fault", "plate"]).iloc[0].to_dict()], kind="category")
+    assert r["predictions"][0]["most_likely"] in list("1234567")
+
+
+def test_a_category_never_seen_is_refused_and_a_tiny_table_does_not_fit(tmp_path):
+    n = np.arange(200)
+    d = pd.DataFrame(dict(a=n % 17, b=n % 5, shop=np.where(n % 2, "north", "south"), y=(n % 17) * 2.5 + n % 5 + n / 1000))
+    d.to_csv(f := tmp_path / "t.csv", index=False)
+    assert "never appears" in core.predict(f, "y", [dict(a=3, b=2, shop="west")])["problems"][0]
+    d.head(30).to_csv(g := tmp_path / "small.csv", index=False)
+    r = core.predict(g, "y", [dict(a=3, b=2, shop="north")])
+    assert r["route"] == "decline" and "fit" in r["refused"]
+
+
+def test_an_empty_column_is_not_a_date():
+    assert not core.is_date(pd.Series([None, None], dtype=object))

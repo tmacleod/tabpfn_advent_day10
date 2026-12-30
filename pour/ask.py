@@ -16,9 +16,9 @@ MODEL = os.environ.get("POUR_MODEL", "claude-sonnet-5-6")
 
 
 def ask(file, question, gate=True, model=MODEL, show=None):
-    """One question, start to finish: {question, route, why, answer, steps, seconds}."""
+    """One question, start to finish: {question, route, why, answer, steps, seconds}. gate: True, False, or "ask" (asked to self-test, not forced)."""
     env = {k: v for k, v in os.environ.items() if k.startswith(("POUR_", "TABPFN_")) or k in ("PATH", "HOME")}
-    env.update(POUR_GATE="on" if gate else "off", PYTHONPATH=str(ROOT))
+    env.update(POUR_GATE=gate if isinstance(gate, str) else "on" if gate else "off", PYTHONPATH=str(ROOT))
     server = dict(command=sys.executable, args=["-m", "pour.server"], env=env)
     os.environ["POUR_GATE"] = env["POUR_GATE"]
     rules = subprocess.run([sys.executable, "-c", "from pour.server import RULES; print(RULES)"], capture_output=True, text=True, check=True, env=env).stdout
@@ -76,7 +76,7 @@ if __name__ == "__main__":
     ap.add_argument("file")
     ap.add_argument("question")
     ap.add_argument("--json", action="store_true", help="print every step")
-    ap.add_argument("--no-gate", action="store_true", help="take the self-test away, to see what an ordinary agent says")
+    ap.add_argument("--no-gate", action="store_true", help="take the self-test away, for comparison")
     o = ap.parse_args()
     f = Path(o.file).resolve() if Path(o.file).exists() else o.file
     r = ask(f, o.question, gate=not o.no_gate, show=None if o.json else show)

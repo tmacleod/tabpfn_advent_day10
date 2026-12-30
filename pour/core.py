@@ -20,7 +20,7 @@ def load(file):
 
 
 def is_date(c):
-    return not pd.api.types.is_numeric_dtype(c) and pd.to_datetime(c.dropna().astype(str).head(50), errors="coerce", format="ISO8601").notna().all()
+    return not pd.api.types.is_numeric_dtype(c) and c.notna().any() and pd.to_datetime(c.dropna().astype(str).head(50), errors="coerce", format="ISO8601").notna().all()
 
 
 def is_label(c):
@@ -55,7 +55,7 @@ def lookup(file, sql):
     return dict(rows=len(r), result=json.loads(r.head(50).round(4).to_json(orient="records", date_format="iso")), sql=sql)
 
 
-def setup(file, target, leave_out=()):
+def setup(file, target, leave_out=(), kind=None):
     """Everything a forecast needs, worked out the same way for the self-test and the prediction."""
     d, key = load(file)
     if target not in d:
@@ -64,7 +64,11 @@ def setup(file, target, leave_out=()):
         raise ValueError(f"no such columns: {missing}")
     known = d[d[target].notna()].reset_index(drop=True)
     y = known[target]
-    classify = not pd.api.types.is_numeric_dtype(y) or y.nunique() <= 2
+    numeric = pd.api.types.is_numeric_dtype(y)
+    if numeric and kind is None and 2 < y.nunique() <= 10 and (y % 1 == 0).all():
+        raise ValueError(f"{target} holds only the whole numbers {sorted(y.unique().tolist())}. Call again with kind='category' if they are codes, "
+                         "or kind='number' if they are amounts. If you can't tell, ask the user.")
+    classify = not numeric or y.nunique() <= 2 or kind == "category"
     dates = [c for c in d if is_date(d[c])]
     drop = {target, *leave_out, *dates, *(c for c in d if is_label(d[c]))}
     X = known[[c for c in d if c not in drop]]
@@ -80,8 +84,8 @@ def setup(file, target, leave_out=()):
         if share > best:
             best, group, varies = share, pd.factorize(g)[0], c
     when = pd.to_datetime(known[dates[0]]) if dates else None
-    ident = hashlib.sha1(json.dumps([key, target, list(X.columns), engine.name(), 1]).encode()).hexdigest()[:16]
-    return dict(X=X, y=y.astype(str) if classify else y.astype(float), classify=classify, group=group, varies=varies, when=when,
+    ident = hashlib.sha1(json.dumps([key, target, list(X.columns), engine.name(), 1] + ["codes"] * (numeric and kind == "category")).encode()).hexdigest()[:16]
+    return dict(X=X, y=(y.map("{:g}".format) if numeric else y.astype(str)) if classify else y.astype(float), classify=classify, group=group, varies=varies, when=when,
                 ident=ident, left_out=sorted(drop - {target}))
 
 
@@ -94,8 +98,8 @@ def skill(err, dumb, group, draws=2000):
     return 1 - e.sum() / b.sum(), *np.quantile(s, [.025, .975])
 
 
-def self_test(file, target, about_the_future=False, leave_out=()):
-    s = setup(file, target, leave_out)
+def self_test(file, target, about_the_future=False, leave_out=(), kind=None):
+    s = setup(file, target, leave_out, kind)
     X, y, classify = s["X"], s["y"], s["classify"]
     if bad := engine.fit_check(X, y, classify):
         return dict(verdict="CANNOT TEST", problems=bad)
@@ -143,8 +147,8 @@ def self_test(file, target, about_the_future=False, leave_out=()):
     return r
 
 
-def predict(file, target, rows, threshold=None, about_the_future=False, leave_out=(), gate=True):
-    s = setup(file, target, leave_out)
+def predict(file, target, rows, threshold=None, about_the_future=False, leave_out=(), kind=None, gate=True):
+    s = setup(file, target, leave_out, kind)
     X, y, classify = s["X"], s["y"], s["classify"]
     need = {c: f"usually {X[c].median():g}" if pd.api.types.is_numeric_dtype(X[c]) else f"one of {sorted(X[c].dropna().unique())[:12]}" for c in X
             if any(r.get(c) is None for r in rows)}
@@ -153,10 +157,13 @@ def predict(file, target, rows, threshold=None, about_the_future=False, leave_ou
     B = pd.DataFrame([{c: r[c] for c in X} for r in rows])
     out = [f"{c} = {v:g} is outside what was measured ({X[c].min():g} to {X[c].max():g})" for c in X if pd.api.types.is_numeric_dtype(X[c])
            for v in B[c].astype(float) if not X[c].min() <= v <= X[c].max()]
+    out += [f"{c} = {v} never appears in the table" for c in X if not pd.api.types.is_numeric_dtype(X[c]) for v in B[c] if str(v) not in set(X[c].dropna().astype(str))]
     if out:
         return dict(refused="out of range, so no forecast was made", problems=sorted(set(out)), route="decline")
+    if bad := engine.fit_check(X, y, classify):
+        return dict(refused="the table doesn't fit TabPFN, so no forecast was made", problems=bad, route="decline")
     if gate:
-        test = self_test(file, target, about_the_future, leave_out)
+        test = self_test(file, target, about_the_future, leave_out, kind)
         if test["verdict"] != "CAN PREDICT":
             return dict(refused="the self-test failed, so no forecast was made", self_test=test)
     num = [c for c in X if pd.api.types.is_numeric_dtype(X[c])]

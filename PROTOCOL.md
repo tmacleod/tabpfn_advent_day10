@@ -28,3 +28,10 @@
 The 60 questions and the comparison were done. Without the gate, the stronger model (Claude Sonnet 5.6) usually noticed the broken concrete sheet by itself, because everyone knows concrete hardens with age. Most tables don't come with that kind of common sense. So `steel_oops.csv` is the steel table with the fault column sorted without the others, and questions 61-63 repeat 45-47 on it. Three repeats, with and without the gate, for both language models. We count how often the agent ends with a forecast.
 
 **Our bet:** the gate stops all of them; without it, Sonnet gives a forecast more often than it did on concrete (4 of 18 there).
+
+## Addendum 2: asked, but not forced. Declared before it was run
+Two outside reviewers (Gemini and GPT) pointed out that switching the self-test off also removed the "I'd be guessing" route, so the comparison doesn't show what an equally equipped agent would do. Fair. So we add a third arm, `POUR_GATE=ask`: the same tools and routes, and the instructions say to run the self-test first and not to predict if it fails, but the predict tool no longer refuses. Same 13 questions, three times each, both language models, scored the same way.
+
+**Our bet:** being asked is enough nearly every time: 0 to 3 forecasts of 39 for each model. If so, the self-test does the work, and putting it in code turns "nearly always" into "always".
+
+The reviewers also found gaps in the code, now fixed and tested: number codes such as 1 to 7 are treated as classes, unseen categories are refused, and a table that doesn't fit TabPFN is declined as such. Because one line of the instructions changed, we ask all 60 questions again with both models. The first two arms of the comparison were run before this change. We also added a check that the 12 forecasts were given the right column, rows and threshold.
