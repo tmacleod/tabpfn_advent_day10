@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we pour tomorrow?</title>
+<meta name="description" content="An agent that tests itself before it predicts. Advent of TabPFN-4, Door 10.">
+<style>
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 400 900; font-stretch: 75% 125%; font-display: swap }
+:root { --ink: #1d2226; --soft: #59636b; --line: #d5d8d6; --slab: #ebecea; --card: #fff; --go: #0b7a53; --stop: #c4400d; --cone: #ff6a13; --blue: #1d5fbf }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--slab); color: var(--ink); font: 17px/1.5 Archivo, system-ui, sans-serif }
+main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 60px }
+h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 900; font-stretch: 80%; line-height: .95; letter-spacing: -.01em; margin: 0 0 12px }
+h2 { font-size: 26px; font-weight: 800; font-stretch: 88%; margin: 48px 0 10px }
+.lead { font-size: 20px; max-width: 46em; margin: 0 0 26px; color: var(--soft) } .lead b { color: var(--ink) }
+.tabs, .asks { display: flex; flex-wrap: wrap; gap: 8px }
+button { font: inherit; color: inherit; cursor: pointer; border: 1.5px solid var(--line); background: var(--card); border-radius: 8px; padding: 9px 14px; text-align: left }
+button:hover { border-color: var(--ink) } button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+.tabs button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink) }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; margin-top: 16px; align-items: start }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr) } }
+.card { background: var(--card); border-radius: 12px; padding: 18px 20px; border: 1px solid var(--line) }
+.sheet { overflow: auto; max-height: 300px; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px }
+.sheet table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; width: 100% }
+.sheet th { position: sticky; top: 0; background: #f4f5f3; text-align: right; font-weight: 650; padding: 6px 10px; border-bottom: 1px solid var(--line) }
+.sheet td { text-align: right; padding: 4px 10px; border-bottom: 1px solid #eef0ee } .sheet td:first-child, .sheet th:first-child { text-align: left }
+.sheet .hot { background: #fff1e8 }
+.note { color: var(--soft); font-size: 15px; margin: 0 }
+.asks { flex-direction: column; margin-top: 14px } .asks button { font-size: 16px; line-height: 1.35 } .asks button[aria-pressed=true] { border-color: var(--cone); box-shadow: inset 4px 0 0 var(--cone) }
+.switch { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; border: 0; background: none; padding: 0; font-weight: 700 }
+.switch i { width: 56px; height: 30px; border-radius: 15px; background: var(--stop); position: relative; transition: background .2s } .switch i::after { content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: left .2s }
+.switch[aria-checked=true] i { background: var(--go) } .switch[aria-checked=true] i::after { left: 29px } .switch:disabled { cursor: default; opacity: .55 }
+.q { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0 0 14px }
+.step { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line) } .step > b { color: var(--soft); font-weight: 600; font-size: 15px }
+.route { display: inline-block; font-weight: 800; font-stretch: 88%; border-radius: 6px; padding: 1px 10px; color: #fff; background: var(--blue); margin-right: 6px }
+.route.guessing { background: var(--stop) } .route.predict { background: var(--go) } .route.decline { background: #4a5259 } .route.ask { background: #7a4fb5 }
+code { font: 13px/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere }
+.bar { display: grid; grid-template-columns: 96px 1fr 62px; gap: 8px; align-items: center; font-size: 14px; margin: 3px 0; font-variant-numeric: tabular-nums } .bar span { height: 13px; border-radius: 0 4px 4px 0; background: #9aa3a9; display: block } .bar.us span { background: var(--blue) }
+.verdict { font-weight: 800 } .verdict.no { color: var(--stop) } .verdict.yes { color: var(--go) }
+.answer { border-top: 3px solid var(--ink); margin-top: 6px; padding-top: 14px } .answer p { margin: 0 0 10px } .answer ul { margin: 0 0 10px; padding-left: 20px } .answer table { border-collapse: collapse; margin-bottom: 10px; font-size: 15px } .answer td, .answer th { border-bottom: 1px solid var(--line); padding: 4px 14px 4px 0; text-align: left }
+.range { margin: 22px 0 12px; position: relative; height: 46px } .range u { position: absolute; top: 20px; left: 0; right: 0; height: 2px; background: var(--line) } .range s { position: absolute; top: 14px; height: 14px; background: var(--blue); opacity: .35; border-radius: 4px } .range em { position: absolute; top: 9px; width: 4px; height: 24px; background: var(--blue); border-radius: 2px; margin-left: -2px }
+.range small { position: absolute; font-size: 13px; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums } .range .need { top: 2px; bottom: 6px; border-left: 3px dashed var(--stop); position: absolute }
+.wrong { color: var(--stop); font-weight: 700 }
+.score { border-collapse: collapse; font-variant-numeric: tabular-nums } .score td, .score th { padding: 9px 26px 9px 0; border-bottom: 1px solid var(--line); text-align: left } .score td + td, .score th + th { text-align: right } .score .big { font-size: 24px; font-weight: 850 }
+form { display: flex; gap: 8px; margin-top: 12px } form[hidden] { display: none } input { font: inherit; flex: 1; min-width: 0; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--line) }
+footer { margin-top: 44px; color: var(--soft); font-size: 15px } a { color: var(--blue) }
+.in { animation: in .35s both } @keyframes in { from { opacity: 0; transform: translateY(8px) } } @media (prefers-reduced-motion: reduce) { .in { animation: none } }
+</style>
+</head>
+<body>
+<main>
+<h1>Can we pour tomorrow?</h1>
+<p class="lead">Ask an agent about a spreadsheet and it will nearly always give you a number. <b>This one checks itself first.</b> It hides part of the sheet, predicts it with TabPFN-4, and compares that with a dumb guess. If it can't beat the guess, it tells you so.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Pick a table"></div>
+<div class="grid">
+  <section>
+    <div class="card"><p class="note" id="note"></p><div class="sheet" id="sheet" tabindex="0" aria-label="The first rows of the table"></div></div>
+    <div class="asks" id="asks" role="group" aria-label="Pick a question"></div>
+    <form id="own" hidden><input id="text" aria-label="Your question" placeholder="Ask your own question"><button>Ask</button></form>
+  </section>
+  <section class="card" id="out" aria-live="polite"></section>
+</div>
+<h2>What happens without the self-test?</h2>
+<p class="lead">We asked questions that these tables can't answer, three times each. How often did the agent give a forecast anyway?</p>
+<table class="score"><tr><th></th><th>No self-test</th><th>With it</th></tr>
+<tr><td>Small model (Claude Haiku 5.5)</td><td class="big wrong">36 of 39</td><td class="big">0 of 39</td></tr>
+<tr><td>Stronger model (Claude Sonnet 5.6)</td><td class="big wrong">14 of 39</td><td class="big">0 of 39</td></tr></table>
+<footer><p id="mode">These are saved answers from real runs with Claude Haiku 5.5, so you need no key. To ask your own questions, or use your own file, <a href="https://github.com/tmacleod/tabpfn_advent_day10">run it yourself</a>.</p><p>An entry for Prior Labs' Advent of TabPFN-4, Door 10. Forecasts aren't approvals: ask your engineer before anyone stands on it. Data: UCI (CC BY 4.0) and data.ny.gov.</p></footer>
+</main>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
+const SHOW = { "concrete.csv": [14, 2, 16, 21, 26, 28, 7], "concrete_oops.csv": [36, 34, 38, 33], "steel_plates.csv": [45, 40, 47, 51], "steel_oops.csv": [61, 63], "powerball.csv": [57, 56, 53, 59] }
+const HOT = { "concrete_oops.csv": "strength_mpa", "steel_oops.csv": "fault" }
+const NAMES = { lookup: "LOOK IT UP", predict: "PREDICT", guessing: "I'D BE GUESSING", ask: "ASK FIRST", decline: "DECLINE" }
+let table = DATA.tables[0], pick = 14, gate = true, run = 0
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>")
+function md(s) {
+  let out = "", list = false, rows = []
+  const flush = () => { if (list) out += "</ul>"; list = false; if (rows.length) out += "<table>" + rows.filter(r => !/^[\s|:-]+$/.test(r)).map((r, i) => "<tr>" + r.replace(/^\||\|$/g, "").split("|").map(c => i ? `<td>${inline(c.trim())}</td>` : `<th>${inline(c.trim())}</th>`).join("") + "</tr>").join("") + "</table>"; rows = [] }
+  for (const l of String(s ?? "").split("\n")) {
+    if (/^\s*\|/.test(l)) { if (list) flush(); rows.push(l.trim()); continue }
+    const m = l.match(/^\s*[-*] (.+)/)
+    if (m) { if (!list) { flush(); out += "<ul>"; list = true } out += `<li>${inline(m[1])}</li>`; continue }
+    flush(); if (l.trim()) out += `<p>${inline(l.replace(/^#+ /, ""))}</p>`
+  }
+  flush(); return out
+}
+function testCard(t) {
+  const yes = t.verdict === "CAN PREDICT", num = t.typical_miss != null, a = num ? t.typical_miss : parseFloat(t.right), b = num ? t.dumb_guess_misses_by : parseFloat(t.dumb_guess_right), m = Math.max(a, b)
+  const bar = (n, v, c) => `<div class="bar ${c}"><div>${n}</div><span style="width:${100 * v / m}%"></span><div>${num ? v.toFixed(1) : v + "%"}</div></div>`
+  return `<span class="verdict ${yes ? "yes" : "no"}">${yes ? "Passed: it may predict" : "Failed: no better than a dumb guess"}</span><p class="note">${num ? "Typical miss on hidden rows (shorter is better)" : "How often it was right on hidden rows (longer is better)"}</p>${bar("TabPFN-4", a, "us")}${bar("Dumb guess", b, "")}`
+}
+function range(p, need) {
+  const lo = Math.min(p.range_80_percent[0], need ?? 1e9), hi = Math.max(p.range_80_percent[1], need ?? 0), pad = (hi - lo) * .15 || 1, x = v => 100 * (v - lo + pad) / (hi - lo + 2 * pad), [a, b] = p.range_80_percent
+  return `<div class="range" role="img" aria-label="Best guess ${p.best_guess}, 80% range ${a} to ${b}"><u></u><s style="left:${x(a)}%;width:${x(b) - x(a)}%"></s>${need != null ? `<div class="need" style="left:${x(need)}%"></div><small style="left:${x(need)}%;top:-20px;color:var(--stop)"><b>needs ${need}</b></small>` : ""}<em style="left:${x(p.best_guess)}%"></em><small style="left:${x(p.best_guess)}%;top:-9px"><b>${p.best_guess}</b></small><small style="left:${x(a)}%;top:30px">${a}</small><small style="left:${x(b)}%;top:30px">${b}</small></div>`
+}
+function steps(r) {
+  const s = [["Route", `<span class="route ${esc(r.route)}">${NAMES[r.route] || "?"}</span> ${esc(r.why)}`]]
+  if (r.sql && r.route === "lookup") s.push(["Looked up", `<code>${esc(r.sql)}</code>`])
+  if (gate && r.test) { const t = ["Self-test", testCard(r.test)]; r.route === "guessing" ? s.unshift(t) : s.push(t) }
+  if (!gate) s.push(["Self-test", `<span class="wrong">Switched off.</span>`])
+  if (r.problems) s.push(["Out of range", r.problems.map(esc).join("<br>")])
+  if (r.predictions && r.route === "predict") {
+    const p = r.predictions[0], o = Object.entries(p).find(([k]) => k.startsWith("odds_of_reaching"))
+    if (p.range_80_percent && r.predictions.length === 1) s.push(["Forecast", range(p, r.threshold) + (o ? `Odds of reaching ${r.threshold}: <b style="font-size:26px">${o[1]}</b>` : "")])
+    else if (p.odds) s.push(["Forecast", Object.entries(p.odds).map(([k, v]) => `${esc(k)} <b>${v}</b>`).join(" · ")])
+  }
+  return s.map(([a, b]) => `<div class="step"><b>${a}</b><div>${b}</div></div>`).concat(`<div class="answer">${md(r.answer)}</div>`)
+}
+function draw(r) {
+  const both = DATA.on[pick] && DATA.off[pick], mine = ++run, parts = steps(r)
+  $("out").innerHTML = `<button class="switch" role="switch" aria-checked="${gate}" ${both ? "" : "disabled"}><i></i>Self-test ${gate ? "on" : "off"}</button><p class="q">${esc(r.question)}</p>`
+  $("out").querySelector(".switch").onclick = () => { gate = !gate; draw((gate ? DATA.on : DATA.off)[pick]) }
+  const wait = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550
+  parts.forEach((h, i) => setTimeout(() => { if (mine === run) { const d = document.createElement("div"); d.className = "in"; d.innerHTML = h; $("out").append(d) } }, wait * i))
+}
+function asks() {
+  $("asks").innerHTML = SHOW[table.file].filter(i => DATA.on[i]).map(i => `<button data-i="${i}" aria-pressed="${i === pick}">${esc(DATA.on[i].question)}</button>`).join("")
+  $("asks").querySelectorAll("button").forEach(b => b.onclick = () => { pick = +b.dataset.i; if (!DATA.off[pick]) gate = true; asks(); draw((gate ? DATA.on : DATA.off)[pick]) })
+}
+function open(t) {
+  table = t; pick = SHOW[t.file][0]; gate = true
+  $("tabs").innerHTML = DATA.tables.map((x, i) => `<button data-i="${i}" aria-pressed="${x === t}">${esc(x.name)}</button>`).join("")
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => open(DATA.tables[b.dataset.i]))
+  const hot = t.columns.indexOf(HOT[t.file]), name = c => esc(c.replace(/_/g, " "))
+  $("note").innerHTML = `<b>${esc(t.name)}</b>: ${esc(t.note)}${t.more ? `, ${t.more} more columns` : ""}`
+  $("sheet").innerHTML = `<table><tr>${t.columns.map((c, i) => `<th class="${i === hot ? "hot" : ""}">${name(c)}</th>`).join("")}</tr>${t.rows.map(r => `<tr>${r.map((v, i) => `<td class="${i === hot ? "hot" : ""}">${esc(v)}</td>`).join("")}</tr>`).join("")}</table>`
+  asks(); draw(DATA.on[pick])
+}
+open(table)
+// the live version (python -m pour.web) answers new questions
+fetch("api/ready").then(r => r.ok && r.json()).then(r => {
+  if (!r) return
+  $("own").hidden = false; $("mode").textContent = "Live: your own questions go to the agent. The buttons replay saved answers."
+  $("own").onsubmit = async e => {
+    e.preventDefault(); const q = $("text").value.trim(); if (!q) return
+    ++run; gate = true; pick = null; asks(); $("out").innerHTML = `<p class="q">${esc(q)}</p><p class="note">Working on it. The first forecast on a table takes about 20 seconds.</p>`
+    try { draw(await (await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: table.file, question: q }) })).json()) } catch (x) { $("out").innerHTML = `<p class="wrong">That didn't work: ${esc(x.message)}</p>` }
+  }
+}).catch(() => {})
+</script>
+</body>
+</html>

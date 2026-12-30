@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pour": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "pour.server"],
+      "env": { "TABPFN_TOKEN": "${TABPFN_TOKEN:-}" }
+    }
+  }
+}

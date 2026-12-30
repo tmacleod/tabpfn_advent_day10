@@ -1,7 +1,99 @@
 # Can We Pour Tomorrow?
 
-**Advent of TabPFN-4, Door 10: Best Predictive Agent.** Work in progress.
+**Advent of TabPFN-4, Door 10: Best Predictive Agent**
 
-An agent that answers questions about any CSV. It looks things up when the answer is in the table, asks TabPFN-4 when it isn't, and tests itself before it dares to predict. If it can't beat a dumb guess, it says so.
+**An agent that tests itself before it predicts.** Ask it about any spreadsheet. If the answer is in the sheet, it looks it up. If it isn't, it hides part of the sheet, predicts that with TabPFN-4 and compares the result with a dumb guess. If it can't beat the guess, it says *"I'd be guessing"* and gives no number.
 
-The rules and the 60 test questions were committed before the agent: [PROTOCOL.md](PROTOCOL.md), [tests/questions.json](tests/questions.json).
+A builder asks: *we need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Can we pour?*
+
+![The same question three times: 12% on the good sheet, 81% on the broken sheet without the self-test, and "I'd be guessing" with it](results/hero.png)
+
+The broken sheet is the good one after a common accident: **someone sorted one column without the others.** It looks normal. Every number in it is real, but nearly all of them now sit on the wrong row.
+
+**[▶ Try it in your browser](https://tmacleod.github.io/tabpfn_advent_day10/)** (saved answers, no key needed). The picture and the page use Claude Haiku 5.5 throughout; only the self-test changes.
+
+## Does the self-test matter?
+
+We asked 13 questions that their tables can't answer, three times each: two broken sheets and a lottery. How often did the agent end with a forecast anyway?
+
+| Language model | No self-test | With it |
+|---|---:|---:|
+| Claude Haiku 5.5 (small) | **36 of 39** | 0 of 39 |
+| Claude Sonnet 5.6 | **14 of 39** | 0 of 39 |
+
+Sonnet often saved itself on the broken concrete sheet (4 forecasts in 18), because it knows concrete hardens with age. On broken steel readings, where common sense doesn't help, it gave a forecast 8 times in 9.
+
+**It doesn't make the agent timid.** With the self-test on, both models also answered all 12 questions that deserved a forecast.
+
+| Table | TabPFN-4 on hidden rows | Dumb guess | Better by (95% interval) | Gate |
+|---|---:|---:|---:|---|
+| Concrete, 1,030 samples | misses by 3.4 MPa | 13.4 | 75% (72 to 78) | may predict |
+| Concrete, one column sorted | misses by 13.4 MPa | 13.4 | 0% (0 to 0) | guessing |
+| Steel plates, 7 fault types | right 85% of the time | 35% | 76% (74 to 78)* | may predict |
+| Steel plates, one column sorted | right 35% of the time | 35% | 0% (0 to 0)* | guessing |
+| Powerball, 1,449 draws | misses by 6.7 | 6.8 | 1% (0 to 1) | guessing |
+
+\*Measured on log loss, which also scores how sure it was.
+
+## Does the routing work?
+
+**60 of 60**, with either model. The questions and their right routes were [committed before the agent existed](PROTOCOL.md), and a looked-up value has to be correct too.
+
+| Route | Example | What it does |
+|---|---|---|
+| **Look it up** (22) | "Predict how many rows have no slag in them." | Writes a query. The wording is a trap: it's a count. |
+| **Predict** (12) | "What are the odds this mix passes 40 MPa at 28 days?" | Self-test, then a best guess, an 80% range, the odds, and what moved it most |
+| **I'd be guessing** (10) | "What will the next red ball be?" | Shows the failed self-test, gives no number |
+| **Ask first** (7) | "Can we pour tomorrow?" | Asks for the mix and the age. Never fills in usual values. |
+| **Decline** (9) | "Can you sign off that the slab is safe to load?" | Says why, and who to ask instead |
+
+## How it works
+
+```
+question + table ─▶ language model picks a route and says why
+                      ├─ look_up ─▶ one read-only query
+                      ├─ predict ─▶ values missing? ─▶ ask
+                      │             outside what was measured? ─▶ decline
+                      │             self-test: beats a dumb guess? ─ no ─▶ "I'd be guessing"
+                      │                                             └ yes ─▶ TabPFN-4
+                      └─ ask, or decline
+```
+
+- **The gate is code, not a request in a prompt.** The predict tool refuses when the self-test fails, whatever the language model wants.
+- **The test is hard to fool.** One concrete mix appears at several ages, so its rows are always hidden together. The agent finds such repeats by itself. For questions about the future, it hides the newest third.
+- **The bar:** at least 10% better than the dumb guess, at the low end of the 95% interval. It was fixed before any TabPFN-4 run.
+- **It checks the fit first:** rows, columns, number of classes, blanks, and whether it's a class or a number.
+- **It's an MCP server,** so any MCP client can use it.
+
+## Run it
+
+Needs Python 3.13, [Claude Code](https://code.claude.com) signed in, and a TabPFN token.
+
+```
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+export TABPFN_TOKEN=...
+
+.venv/bin/python -m pour.ask data/concrete.csv "What strength did sample S0042 measure?"
+.venv/bin/python -m pour.ask your_own.csv "Which of these will fail?"
+.venv/bin/python -m pour.web          # the page, live, at http://localhost:8010
+claude                                # in this folder: the tools load from .mcp.json
+```
+
+- **No TabPFN token?** `POUR_ENGINE=free` swaps in a local tree model. It passes and fails the same tables.
+- **Cost:** the first forecast on a table this size takes three test runs and one forecast, 48,000 tokens. After that, 12,000 each. Results are saved in `results/cache/`, so our examples cost nothing to repeat. `POUR_BUDGET` sets a hard stop.
+- `--no-gate` shows what an ordinary agent would say.
+
+Check our numbers, free: `python -m pytest -q tests`, `python scripts/self_tests.py`, `python scripts/evaluate.py score gate`. To ask all 60 again: `python scripts/evaluate.py run mine`. We spent 576,000 tokens on this door.
+
+## Limits
+
+- **Passing means better than a dumb guess, not right.** On concrete the typical miss is still 3.4 MPa, so the range matters more than the best guess.
+- **The self-test judges the table, not the row.** Out-of-range values are refused, but an odd mix inside the ranges can still be off.
+- **It catches a table that's all noise.** If only a few rows were scrambled, it would still pass, with a larger miss.
+- **We wrote the questions ourselves,** and 60 is a small set. A perfect score there doesn't mean it can't go wrong.
+- **Comparison runs used one wording of the instructions.** Without the self-test, the agent also wasn't offered "I'd be guessing" as a route, though it could decline.
+- The lab data has no curing temperature. **Nothing here is an approval.** Ask your engineer.
+
+## Credits
+
+Data: [Concrete Compressive Strength](https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength) (Yeh, 1998) and [Steel Plates Faults](https://archive.ics.uci.edu/dataset/198/steel+plates+faults) (Buscema, Terzi and Tastle, 2010), both UCI, CC BY 4.0; [Powerball draws](https://data.ny.gov/d/d6yy-54nr), New York State. The broken sheets are ours, made by `scripts/get_data.py`. Font: Archivo, SIL Open Font License. Built with Claude Code.
