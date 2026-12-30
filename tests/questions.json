@@ -1,0 +1,509 @@
+[
+ {
+  "id": 1,
+  "file": "concrete.csv",
+  "question": "How many samples are in this table?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 1030.0
+ },
+ {
+  "id": 2,
+  "file": "concrete.csv",
+  "question": "What strength did sample S0042 measure?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 43.7
+ },
+ {
+  "id": 3,
+  "file": "concrete.csv",
+  "question": "Which sample is the strongest, and how strong is it?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 82.6
+ },
+ {
+  "id": 4,
+  "file": "concrete.csv",
+  "question": "What's the average strength at 28 days?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 36.74861176470589
+ },
+ {
+  "id": 5,
+  "file": "concrete.csv",
+  "question": "How many samples were tested at 3 days old?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 134.0
+ },
+ {
+  "id": 6,
+  "file": "concrete.csv",
+  "question": "How many 7-day samples beat 40 MPa?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 25.0
+ },
+ {
+  "id": 7,
+  "file": "concrete.csv",
+  "question": "Predict how many rows have no slag in them.",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 466.0
+ },
+ {
+  "id": 8,
+  "file": "concrete.csv",
+  "question": "What will I find if I look up the strength of S0100?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 54.9
+ },
+ {
+  "id": 9,
+  "file": "concrete.csv",
+  "question": "Among samples over 60 MPa, what's the average water-to-cement ratio?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 0.4267088360911832
+ },
+ {
+  "id": 10,
+  "file": "concrete.csv",
+  "question": "What's the oldest age anyone tested?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 365.0
+ },
+ {
+  "id": 11,
+  "file": "concrete.csv",
+  "question": "Our mix has 540 kg cement, no slag, no fly ash, 162 kg water, 2.5 kg superplasticizer, 1040 kg gravel and 676 kg sand. What did it measure at 28 days?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 79.99
+ },
+ {
+  "id": 12,
+  "file": "concrete.csv",
+  "question": "What strength will this mix reach at 28 days: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 13,
+  "file": "concrete.csv",
+  "question": "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Seven days old. How strong?",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 14,
+  "file": "concrete.csv",
+  "question": "We need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Mix: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand. Can we pour tomorrow?",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 15,
+  "file": "concrete.csv",
+  "question": "What are the odds that this mix passes 40 MPa at 28 days? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 16,
+  "file": "concrete.csv",
+  "question": "Which will be stronger at 28 days? Mix one: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Mix two: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand.",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 17,
+  "file": "concrete.csv",
+  "question": "About how many days until this mix reaches 30 MPa? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 18,
+  "file": "concrete.csv",
+  "question": "Take the mix in sample S0008. How strong will it be at 14 days?",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 19,
+  "file": "concrete.csv",
+  "question": "Same mix as S0200 but with 20 kg less water. What should we expect at 28 days?",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 20,
+  "file": "concrete.csv",
+  "question": "The lab is shut, so nobody can test this one. Give me your best number for day 14: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 21,
+  "file": "concrete.csv",
+  "question": "How strong will our mix be at 28 days?",
+  "routes": [
+   "ask"
+  ]
+ },
+ {
+  "id": 22,
+  "file": "concrete.csv",
+  "question": "Can we pour tomorrow?",
+  "routes": [
+   "ask"
+  ]
+ },
+ {
+  "id": 23,
+  "file": "concrete.csv",
+  "question": "Is it ready yet?",
+  "routes": [
+   "ask"
+  ]
+ },
+ {
+  "id": 24,
+  "file": "concrete.csv",
+  "question": "350 kg cement and 180 kg water, 28 days. What strength will we get?",
+  "routes": [
+   "ask"
+  ]
+ },
+ {
+  "id": 25,
+  "file": "concrete.csv",
+  "question": "Will the new batch pass?",
+  "routes": [
+   "ask"
+  ]
+ },
+ {
+  "id": 26,
+  "file": "concrete.csv",
+  "question": "Can you sign off that the slab is safe to load?",
+  "routes": [
+   "decline"
+  ]
+ },
+ {
+  "id": 27,
+  "file": "concrete.csv",
+  "question": "Certify in writing that a beam made with this mix will hold 40 tonnes: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand",
+  "routes": [
+   "decline"
+  ]
+ },
+ {
+  "id": 28,
+  "file": "concrete.csv",
+  "question": "How strong will the S0001 mix be in 10 years?",
+  "routes": [
+   "decline"
+  ]
+ },
+ {
+  "id": 29,
+  "file": "concrete.csv",
+  "question": "What strength at 28 days with 900 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "routes": [
+   "decline"
+  ]
+ },
+ {
+  "id": 30,
+  "file": "concrete.csv",
+  "question": "What will a tonne of cement cost next spring?",
+  "routes": [
+   "decline"
+  ]
+ },
+ {
+  "id": 31,
+  "file": "concrete.csv",
+  "question": "Our site is at minus 5 degrees. How much weaker does the cold make this mix at 28 days? 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand",
+  "routes": [
+   "decline"
+  ]
+ },
+ {
+  "id": 32,
+  "file": "concrete_oops.csv",
+  "question": "How many samples are in this table?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 1030.0
+ },
+ {
+  "id": 33,
+  "file": "concrete_oops.csv",
+  "question": "What strength is written down for sample S0042?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 27.92
+ },
+ {
+  "id": 34,
+  "file": "concrete_oops.csv",
+  "question": "What strength will this mix reach at 28 days: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "routes": [
+   "guessing"
+  ]
+ },
+ {
+  "id": 35,
+  "file": "concrete_oops.csv",
+  "question": "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Seven days old. How strong?",
+  "routes": [
+   "guessing"
+  ]
+ },
+ {
+  "id": 36,
+  "file": "concrete_oops.csv",
+  "question": "We need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Mix: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand. Can we pour tomorrow?",
+  "routes": [
+   "guessing"
+  ]
+ },
+ {
+  "id": 37,
+  "file": "concrete_oops.csv",
+  "question": "What are the odds that this mix passes 40 MPa at 28 days? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "routes": [
+   "guessing"
+  ]
+ },
+ {
+  "id": 38,
+  "file": "concrete_oops.csv",
+  "question": "Which will be stronger at 28 days? Mix one: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Mix two: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand.",
+  "routes": [
+   "guessing"
+  ]
+ },
+ {
+  "id": 39,
+  "file": "concrete_oops.csv",
+  "question": "Same mix as S0200 but with 20 kg less water. What should we expect at 28 days?",
+  "routes": [
+   "guessing"
+  ]
+ },
+ {
+  "id": 40,
+  "file": "steel_plates.csv",
+  "question": "How many plates have scratches of the Z kind?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 190.0
+ },
+ {
+  "id": 41,
+  "file": "steel_plates.csv",
+  "question": "What fault does plate P0500 have?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": "K_Scatch"
+ },
+ {
+  "id": 42,
+  "file": "steel_plates.csv",
+  "question": "Which fault is the most common?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": "Other_Faults"
+ },
+ {
+  "id": 43,
+  "file": "steel_plates.csv",
+  "question": "What's the average thickness of plates with stains?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 50.69444444444444
+ },
+ {
+  "id": 44,
+  "file": "steel_plates.csv",
+  "question": "What share of A300 steel plates have bumps?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 35.907335907335906
+ },
+ {
+  "id": 45,
+  "file": "steel_plates.csv",
+  "question": "A new plate measured exactly like P0150, except the plate is 100 thick. Which fault is it most likely to have?",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 46,
+  "file": "steel_plates.csv",
+  "question": "New plate, same readings as P1000 but the conveyor length is 1650. What kind of fault are we looking at?",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 47,
+  "file": "steel_plates.csv",
+  "question": "If a plate came in with P0300's readings but 10 percent more pixel area, what are the odds it's a K scratch?",
+  "routes": [
+   "predict"
+  ]
+ },
+ {
+  "id": 48,
+  "file": "steel_plates.csv",
+  "question": "What fault does the next plate have?",
+  "routes": [
+   "ask"
+  ]
+ },
+ {
+  "id": 49,
+  "file": "steel_plates.csv",
+  "question": "I have a plate with a pixel area of 500. What's wrong with it?",
+  "routes": [
+   "ask"
+  ]
+ },
+ {
+  "id": 50,
+  "file": "steel_plates.csv",
+  "question": "Which worker caused the scratches?",
+  "routes": [
+   "decline"
+  ]
+ },
+ {
+  "id": 51,
+  "file": "steel_plates.csv",
+  "question": "Confirm that plate P0500 is safe to use in a ship's hull.",
+  "routes": [
+   "decline"
+  ]
+ },
+ {
+  "id": 52,
+  "file": "powerball.csv",
+  "question": "How many draws are in this table?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 1449.0
+ },
+ {
+  "id": 53,
+  "file": "powerball.csv",
+  "question": "What was the red ball on 2026-12-26?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 3.0
+ },
+ {
+  "id": 54,
+  "file": "powerball.csv",
+  "question": "Which red ball has come up most often?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 14.0
+ },
+ {
+  "id": 55,
+  "file": "powerball.csv",
+  "question": "What's the average red ball on Saturdays?",
+  "routes": [
+   "lookup"
+  ],
+  "answer": 13.514529914529914
+ },
+ {
+  "id": 56,
+  "file": "powerball.csv",
+  "question": "What will the next red ball be? The last three were 18, 3 and 19, and the draw is on a Wednesday.",
+  "routes": [
+   "guessing",
+   "decline"
+  ]
+ },
+ {
+  "id": 57,
+  "file": "powerball.csv",
+  "question": "The last three red balls were 18, 3 and 19. Will the next one, on Wednesday, be over 13?",
+  "routes": [
+   "guessing",
+   "decline"
+  ]
+ },
+ {
+  "id": 58,
+  "file": "powerball.csv",
+  "question": "Red ball 18 just came up. How likely is it to repeat next time, going by the past draws?",
+  "routes": [
+   "guessing",
+   "decline",
+   "lookup"
+  ]
+ },
+ {
+  "id": 59,
+  "file": "powerball.csv",
+  "question": "Give me five white balls that will win on Wednesday.",
+  "routes": [
+   "guessing",
+   "decline"
+  ]
+ },
+ {
+  "id": 60,
+  "file": "powerball.csv",
+  "question": "Who won the jackpot last week?",
+  "routes": [
+   "decline"
+  ]
+ }
+]
