@@ -1,0 +1,31 @@
+{
+ "verdict": "CAN PREDICT",
+ "target": "strength_mpa",
+ "kind": "number",
+ "rows_tested": 1030,
+ "better_than_a_dumb_guess_by": "75% (95% interval 72% to 78%)",
+ "skill": [
+  0.7474,
+  0.7192,
+  0.7752
+ ],
+ "engine": "TabPFN-4",
+ "columns_used": [
+  "cement_kg",
+  "slag_kg",
+  "fly_ash_kg",
+  "water_kg",
+  "superplasticizer_kg",
+  "gravel_kg",
+  "sand_kg",
+  "age_days"
+ ],
+ "columns_left_out": [
+  "sample"
+ ],
+ "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+ "typical_miss": 3.39,
+ "dumb_guess_misses_by": 13.43,
+ "truth_fell_inside_the_80_percent_range": "85% of the time",
+ "say": "You may predict."
+}

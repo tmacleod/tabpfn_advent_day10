@@ -1,0 +1,49 @@
+{
+ "verdict": "CAN PREDICT",
+ "target": "fault",
+ "kind": "class",
+ "rows_tested": 1941,
+ "better_than_a_dumb_guess_by": "76% (95% interval 74% to 78%)",
+ "skill": [
+  0.7624,
+  0.741,
+  0.7837
+ ],
+ "engine": "TabPFN-4",
+ "columns_used": [
+  "X_Minimum",
+  "X_Maximum",
+  "Y_Minimum",
+  "Y_Maximum",
+  "Pixels_Areas",
+  "X_Perimeter",
+  "Y_Perimeter",
+  "Sum_of_Luminosity",
+  "Minimum_of_Luminosity",
+  "Maximum_of_Luminosity",
+  "Length_of_Conveyer",
+  "TypeOfSteel_A300",
+  "TypeOfSteel_A400",
+  "Steel_Plate_Thickness",
+  "Edges_Index",
+  "Empty_Index",
+  "Square_Index",
+  "Outside_X_Index",
+  "Edges_X_Index",
+  "Edges_Y_Index",
+  "Outside_Global_Index",
+  "LogOfAreas",
+  "Log_X_Index",
+  "Log_Y_Index",
+  "Orientation_Index",
+  "Luminosity_Index",
+  "SigmoidOfAreas"
+ ],
+ "columns_left_out": [
+  "plate"
+ ],
+ "how": "a third of the table was hidden at a time, three times",
+ "right": "85% of the time",
+ "dumb_guess_right": "35% of the time",
+ "say": "You may predict."
+}

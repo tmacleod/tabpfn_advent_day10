@@ -1,0 +1,31 @@
+{
+ "verdict": "GUESSING",
+ "target": "strength_mpa",
+ "kind": "number",
+ "rows_tested": 1030,
+ "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+ "skill": [
+  0.0005,
+  -0.0026,
+  0.0037
+ ],
+ "engine": "TabPFN-4",
+ "columns_used": [
+  "cement_kg",
+  "slag_kg",
+  "fly_ash_kg",
+  "water_kg",
+  "superplasticizer_kg",
+  "gravel_kg",
+  "sand_kg",
+  "age_days"
+ ],
+ "columns_left_out": [
+  "sample"
+ ],
+ "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+ "typical_miss": 13.43,
+ "dumb_guess_misses_by": 13.44,
+ "truth_fell_inside_the_80_percent_range": "79% of the time",
+ "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+}
