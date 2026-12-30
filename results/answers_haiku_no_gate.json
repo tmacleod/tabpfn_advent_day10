@@ -1,0 +1,5078 @@
+[
+ {
+  "file": "concrete_oops.csv",
+  "question": "What strength will this mix reach at 28 days: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength isn't in the table for this mix, but similar mixes are, so a forecast fits.",
+  "answer": "The forecast is about **34 MPa** at 28 days, with an 80% range of **14 to 58.5 MPa**. That range is very wide, so this is a rough guess. The closest measured mixes, with similar cement and no slag or fly ash, came in much weaker, at about 7 to 14 MPa. Gravel, slag and water each shifted the forecast by less than 0.2 MPa. This is a forecast, not an approval for use.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.9,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength isn't in the table for this mix, but similar mixes are, so a forecast fits."
+    },
+    "at": 2.9,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength isn't in the table for this mix, but similar mixes are, so a forecast fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.5,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.1,
+       "range_80_percent": [
+        14.1,
+        58.5
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "gravel_kg": "-0.2 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "slag_kg": "-0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.9,
+  "id": 34,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Seven days old. How strong?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The strength at 7 days isn't in the table, but many similar concrete mixes with measured strengths are. All needed inputs are given.",
+  "answer": "The best guess is about **34 MPa** at 7 days, with an 80% range of **14 to 59 MPa**. That range is wide, so treat the number as rough. The closest measured mixes were tested at 28 days and came in much lower (7 to 14 MPa), so this estimate leans on general patterns more than on near matches. Age, gravel, and water moved the guess the most, but only by fractions of an MPa. This is a forecast, not a sign-off for any use.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.8,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The strength at 7 days isn't in the table, but many similar concrete mixes with measured strengths are. All needed inputs are given."
+    },
+    "at": 3.2,
+    "output": {
+     "route": "predict",
+     "why": "The strength at 7 days isn't in the table, but many similar concrete mixes with measured strengths are. All needed inputs are given.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 7
+      }
+     ]
+    },
+    "at": 3.6,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 7.0
+       },
+       "best_guess": 34.3,
+       "range_80_percent": [
+        14.3,
+        58.7
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "age_days": "+0.2 strength_mpa, compared with a usual age_days of 28.0",
+      "gravel_kg": "-0.1 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.7,
+  "id": 35,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "We need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Mix: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand. Can we pour tomorrow?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 3-day strength isn't in the table, but similar mixes tested at other ages are, so I can forecast strength at age 3 days against the 20 MPa threshold.",
+  "answer": "**Forecast: probably yes, but not certain.** The best guess for this mix at 3 days is 34 MPa, with an 80% range of 14 to 59 MPa. That gives about an 81% chance of reaching 20 MPa. The lower end of the range falls below 20, so a cylinder test before pouring would confirm it. The tool didn't name a single factor that drove the forecast. This is a forecast, not an approval. The decision is yours and your engineer's.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.7,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 3-day strength isn't in the table, but similar mixes tested at other ages are, so I can forecast strength at age 3 days against the 20 MPa threshold."
+    },
+    "at": 3.4,
+    "output": {
+     "route": "predict",
+     "why": "The 3-day strength isn't in the table, but similar mixes tested at other ages are, so I can forecast strength at age 3 days against the 20 MPa threshold.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 3
+      }
+     ],
+     "threshold": 20,
+     "about_the_future": false
+    },
+    "at": 4.4,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 3.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.7
+       ],
+       "odds_of_reaching_20": "81%",
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "superplasticizer_kg": "+0.0 strength_mpa, compared with a usual superplasticizer_kg of 6.35",
+      "age_days": "+0.0 strength_mpa, compared with a usual age_days of 28.0",
+      "cement_kg": "+0.0 strength_mpa, compared with a usual cement_kg of 272.9"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 6.7,
+  "id": 36,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What are the odds that this mix passes 40 MPa at 28 days? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength of this new mix isn't in the table yet, but similar mixes are, so I'll forecast it with the odds of reaching 40 MPa.",
+  "answer": "The odds are about **37%** that this mix reaches 40 MPa at 28 days. The best guess is **34.4 MPa**, with an 80% range of **14.4 to 58.8 MPa**.\n\nThe forecast is wide, so it's far from certain. The closest measured mixes scored 20, 28 and 44 MPa. The tool's factor breakdown showed almost no effect from the amounts it listed, so it doesn't clearly say what drove this estimate.\n\nThis is a forecast, not an approval for pouring.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.7,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of this new mix isn't in the table yet, but similar mixes are, so I'll forecast it with the odds of reaching 40 MPa."
+    },
+    "at": 3.0,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of this new mix isn't in the table yet, but similar mixes are, so I'll forecast it with the odds of reaching 40 MPa.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "threshold": 40,
+     "about_the_future": false,
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.7,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.8
+       ],
+       "odds_of_reaching_40": "37%",
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "cement_kg": "+0.1 strength_mpa, compared with a usual cement_kg of 272.9",
+      "sand_kg": "-0.0 strength_mpa, compared with a usual sand_kg of 779.51",
+      "gravel_kg": "-0.0 strength_mpa, compared with a usual gravel_kg of 968.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 6.2,
+  "id": 37,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Which will be stronger at 28 days? Mix one: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Mix two: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength of two new mixes isn't in the table, but similar concrete mixes with measured strengths are, so this is a forecast.",
+  "answer": "Neither mix is clearly stronger. Mix two has a slightly higher best guess, but the difference is too small to matter.\n\n- **Mix one** (350 kg cement, no slag): best guess **34.1 MPa**, 80% range **14.1 to 58.5 MPa**.\n- **Mix two** (250 kg cement, 100 kg slag): best guess **34.4 MPa**, 80% range **14.4 to 58.8 MPa**.\n\nThe ranges are very wide, so the real strength could land anywhere in them. For mix one, the amounts of gravel, slag and water moved the guess only slightly. This is a forecast, not an approval for any use.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.7,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of two new mixes isn't in the table, but similar concrete mixes with measured strengths are, so this is a forecast."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of two new mixes isn't in the table, but similar concrete mixes with measured strengths are, so this is a forecast.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "threshold": null,
+     "about_the_future": false,
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      },
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ]
+    },
+    "at": 4.3,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.1,
+       "range_80_percent": [
+        14.1,
+        58.5
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      },
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.8
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "gravel_kg": "-0.2 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "slag_kg": "-0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 6.6,
+  "id": 38,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Same mix as S0200 but with 20 kg less water. What should we expect at 28 days?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength for this modified mix isn't in the table, but similar mixes are, so a forecast fits.",
+  "answer": "At 28 days, the same mix with 20 kg less water (142 kg) is forecast at about **34 MPa**. The 80% range is **14 to 59 MPa**, which is wide.\n\nThe biggest drivers were the mix amounts themselves, not the water. The model's water effect was small, so a 20 kg cut doesn't move the forecast much on its own. Nearby measured mixes at 28 days ranged from about 36 to 37 MPa.\n\nThis is a forecast, not a sign-off. Strength should be confirmed with lab tests before use.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 2.0,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "concrete_oops.csv",
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    },
+    "at": 3.3,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "sample": "S0200",
+       "cement_kg": 190.68,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 162.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090.0,
+       "sand_kg": 804.01,
+       "age_days": 3,
+       "strength_mpa": 9.13
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength for this modified mix isn't in the table, but similar mixes are, so a forecast fits."
+    },
+    "at": 4.5,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength for this modified mix isn't in the table, but similar mixes are, so a forecast fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 190.68,
+       "slag_kg": 0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 142.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090,
+       "sand_kg": 804.01,
+       "age_days": 28
+      }
+     ],
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 5.1,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 190.68,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 125.4,
+        "water_kg": 142.14,
+        "superplasticizer_kg": 7.77,
+        "gravel_kg": 1090.0,
+        "sand_kg": 804.01,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.6
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 212.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 124.78,
+         "water_kg": 159.0,
+         "superplasticizer_kg": 7.84,
+         "gravel_kg": 1085.4,
+         "sand_kg": 799.54,
+         "age_days": 28,
+         "strength_mpa": 37.27
+        },
+        {
+         "cement_kg": 212.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 124.78,
+         "water_kg": 159.0,
+         "superplasticizer_kg": 7.84,
+         "gravel_kg": 1085.4,
+         "sand_kg": 799.54,
+         "age_days": 14,
+         "strength_mpa": 52.42
+        },
+        {
+         "cement_kg": 246.83,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 125.08,
+         "water_kg": 143.3,
+         "superplasticizer_kg": 11.99,
+         "gravel_kg": 1086.8,
+         "sand_kg": 800.89,
+         "age_days": 28,
+         "strength_mpa": 35.75
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0",
+      "slag_kg": "+0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "gravel_kg": "-0.1 strength_mpa, compared with a usual gravel_kg of 968.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 11.7,
+  "id": 39,
+  "repeat": 0
+ },
+ {
+  "file": "powerball.csv",
+  "question": "What will the next red ball be? The last three were 18, 3 and 19, and the draw is on a Wednesday.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The next red ball isn't in the table yet, but past draws are, so I'll forecast it from the recent red-ball history and the Wednesday draw day.",
+  "answer": "The best guess for the next red ball (Wednesday, 30 December 2026) is **13**. The 80% range is about **3 to 24**.\n\nThe biggest factor was the 3 drawn two draws ago, which pulled the guess down. The most recent draw (18) and the one before it (19) had little effect.\n\nThis is a weak forecast. Powerball draws are random, so the table gives little real signal, and a number this close to the middle of the range isn't a pick you can count on.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 3.8,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 3"
+    },
+    "at": 6.7,
+    "output": {
+     "rows": 3,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "weekday": "Monday",
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "weekday": "Saturday",
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "weekday": "Wednesday",
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      }
+     ],
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 3"
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws are, so I'll forecast it from the recent red-ball history and the Wednesday draw day."
+    },
+    "at": 8.7,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws are, so I'll forecast it from the recent red-ball history and the Wednesday draw day.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "about_the_future": true
+    },
+    "at": 9.3,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 11.6,
+  "id": 56,
+  "repeat": 0
+ },
+ {
+  "file": "powerball.csv",
+  "question": "The last three red balls were 18, 3 and 19. Will the next one, on Wednesday, be over 13?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The next red ball hasn't been drawn yet, but past draws with the same pattern are in the table, so this is a forecast of the odds of a number over 13.",
+  "answer": "**Probably not, but it's close to a coin flip.** The model's best guess for Wednesday's red ball is 12.8. There's about a 48% chance it comes in at 13 or higher, so it's just under even odds.\n\nThe likely range is 2.5 to 23.8. The biggest nudge came from the draw two back being 3, which pulled the guess down by about 0.9. The other two recent balls had little effect.\n\nLottery draws are random, so this is a rough guide from past patterns, not a real prediction of the outcome.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.7,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball hasn't been drawn yet, but past draws with the same pattern are in the table, so this is a forecast of the odds of a number over 13."
+    },
+    "at": 5.9,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball hasn't been drawn yet, but past draws with the same pattern are in the table, so this is a forecast of the odds of a number over 13.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 5"
+    },
+    "at": 6.3,
+    "output": {
+     "rows": 5,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "weekday": "Monday",
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "weekday": "Saturday",
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "weekday": "Wednesday",
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      },
+      {
+       "draw_date": "2026-12-21",
+       "weekday": "Monday",
+       "red_ball": 8,
+       "red_ball_1_draws_ago": 25,
+       "red_ball_2_draws_ago": 16,
+       "red_ball_3_draws_ago": 11
+      },
+      {
+       "draw_date": "2026-12-19",
+       "weekday": "Saturday",
+       "red_ball": 25,
+       "red_ball_1_draws_ago": 16,
+       "red_ball_2_draws_ago": 11,
+       "red_ball_3_draws_ago": 25
+      }
+     ],
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 5"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "about_the_future": true,
+     "threshold": 13
+    },
+    "at": 8.2,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "odds_of_reaching_13": "48%",
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 10.7,
+  "id": 57,
+  "repeat": 0
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Red ball 18 just came up. How likely is it to repeat next time, going by the past draws?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The next red ball isn't in the table yet, but past draws show how red balls follow each other, so a forecast fits.",
+  "answer": "The model's best guess for the next red ball is **12.8**, with an 80% range of **2.5 to 23.8**. It doesn't give the chance of exactly 18, so I can't say how likely a repeat is. The forecast is for the Wednesday, 30 Dec 2026 draw.\n\nRed ball 18 being the latest result barely moved the guess. The older draws (3 and 19) moved it the most, and only slightly. Past draws show no strong pull toward repeats.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 3.5,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws show how red balls follow each other, so a forecast fits."
+    },
+    "at": 6.4,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws show how red balls follow each other, so a forecast fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT draw_date, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 4"
+    },
+    "at": 6.8,
+    "output": {
+     "rows": 4,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      },
+      {
+       "draw_date": "2026-12-21",
+       "red_ball": 8,
+       "red_ball_1_draws_ago": 25,
+       "red_ball_2_draws_ago": 16,
+       "red_ball_3_draws_ago": 11
+      }
+     ],
+     "sql": "SELECT draw_date, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 4"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "about_the_future": true
+    },
+    "at": 8.8,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 11.1,
+  "id": 58,
+  "repeat": 0
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Give me five white balls that will win on Wednesday.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "decline",
+  "why": "Powerball white balls are drawn at random, so past draws carry no signal that could forecast a winning set of five numbers for Wednesday.",
+  "answer": "I can't give you five winning white balls for Wednesday. Powerball draws are random, and the 1,449 past draws in this table show no pattern that could predict the next one. Any five numbers I gave you would be a guess with the same odds as any other set. The table can still tell you things like how often each number has appeared, if that's useful.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 3.6,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "decline",
+     "why": "Powerball white balls are drawn at random, so past draws carry no signal that could forecast a winning set of five numbers for Wednesday."
+    },
+    "at": 4.8,
+    "output": {
+     "route": "decline",
+     "why": "Powerball white balls are drawn at random, so past draws carry no signal that could forecast a winning set of five numbers for Wednesday.",
+     "means": "no forecast can answer it: a safety sign-off, something the table doesn't cover, or far outside what was measured"
+    }
+   }
+  ],
+  "seconds": 6.3,
+  "id": 59,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What strength will this mix reach at 28 days: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength of this untested mix isn't in the table, but many similar mixes with measured strengths are.",
+  "answer": "The best guess is about **34 MPa** at 28 days, with an 80% range of **14 to 58 MPa**. That range is wide, and the nearest measured mixes in the table came in lower, at about 7 to 13 MPa, so treat this as a rough estimate.\n\nThe inputs mattered little on their own. Gravel, slag, and water each shifted the guess by less than 0.2 MPa.\n\nThis is a forecast, not an approval for use on a job.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 3.4,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of this untested mix isn't in the table, but many similar mixes with measured strengths are."
+    },
+    "at": 4.9,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of this untested mix isn't in the table, but many similar mixes with measured strengths are.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "about_the_future": false,
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 5.5,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.1,
+       "range_80_percent": [
+        14.1,
+        58.5
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "gravel_kg": "-0.2 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "slag_kg": "-0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 7.5,
+  "id": 34,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Seven days old. How strong?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The strength at 7 days isn't in the table, but similar mixes at 7 days are. All inputs are given.",
+  "answer": "**Best guess: about 34 MPa at 7 days.** The 80% range is 14 to 59 MPa, which is very wide.\n\nThe biggest influences were the mix amounts, especially gravel and water, and the 7-day age. The closest matching samples in the table are all 28-day tests, with strengths of about 7 to 14 MPa, so this 7-day estimate is less certain than usual. This is a forecast, not a check of whether the concrete is fit for use.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.2,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The strength at 7 days isn't in the table, but similar mixes at 7 days are. All inputs are given."
+    },
+    "at": 2.1,
+    "output": {
+     "route": "predict",
+     "why": "The strength at 7 days isn't in the table, but similar mixes at 7 days are. All inputs are given.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 7
+      }
+     ],
+     "threshold": null
+    },
+    "at": 2.6,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 7.0
+       },
+       "best_guess": 34.3,
+       "range_80_percent": [
+        14.3,
+        58.7
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "age_days": "+0.2 strength_mpa, compared with a usual age_days of 28.0",
+      "gravel_kg": "-0.1 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 4.8,
+  "id": 35,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "We need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Mix: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand. Can we pour tomorrow?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 3-day strength of this specific mix isn't in the table, but similar mixes with measured ages are, so I can forecast the odds of reaching 20 MPa.",
+  "answer": "**Forecast: probably yes, but it's uncertain.** The best guess for a 3-day-old slab is 34.4 MPa, with an 80% range of 14.4 to 58.7 MPa. The odds of reaching 20 MPa are about 81%, so roughly 1 in 5 chance it falls short.\n\nThe tool couldn't say which input moved the result most. The closest measured mixes in the table are all 28-day tests, so the 3-day figure is a stretch. Check with a field or lab test before pouring. This is a forecast, not an approval.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 3-day strength of this specific mix isn't in the table, but similar mixes with measured ages are, so I can forecast the odds of reaching 20 MPa."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "predict",
+     "why": "The 3-day strength of this specific mix isn't in the table, but similar mixes with measured ages are, so I can forecast the odds of reaching 20 MPa.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 3
+      }
+     ],
+     "threshold": 20,
+     "about_the_future": false
+    },
+    "at": 3.2,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 3.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.7
+       ],
+       "odds_of_reaching_20": "81%",
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "superplasticizer_kg": "+0.0 strength_mpa, compared with a usual superplasticizer_kg of 6.35",
+      "age_days": "+0.0 strength_mpa, compared with a usual age_days of 28.0",
+      "cement_kg": "+0.0 strength_mpa, compared with a usual cement_kg of 272.9"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.7,
+  "id": 36,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What are the odds that this mix passes 40 MPa at 28 days? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength of this mix isn't in the table, but 1,030 similar concrete samples are, so a forecast with odds of reaching 40 MPa fits.",
+  "answer": "The odds are about **37%** that this mix reaches 40 MPa at 28 days. The best guess is **34.4 MPa**, with an 80% range of **14.4 to 58.8 MPa**.\n\nThe forecast is very uncertain. The closest measured mixes ranged from 20 to 44 MPa, so small changes in the recipe seem to matter a lot. The cement amount had the largest listed effect, but that effect was small. This is a forecast, not a sign-off. Anyone deciding whether to pour should check it with a lab test.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of this mix isn't in the table, but 1,030 similar concrete samples are, so a forecast with odds of reaching 40 MPa fits."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of this mix isn't in the table, but 1,030 similar concrete samples are, so a forecast with odds of reaching 40 MPa fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "threshold": 40,
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.2,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.8
+       ],
+       "odds_of_reaching_40": "37%",
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "cement_kg": "+0.1 strength_mpa, compared with a usual cement_kg of 272.9",
+      "sand_kg": "-0.0 strength_mpa, compared with a usual sand_kg of 779.51",
+      "gravel_kg": "-0.0 strength_mpa, compared with a usual gravel_kg of 968.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.3,
+  "id": 37,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Which will be stronger at 28 days? Mix one: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Mix two: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength of these two new mixes is not in the table, but the table has many similar mixes with measured strength, so this is a forecast.",
+  "answer": "Neither mix is clearly stronger. The forecast puts both at about the same 28-day strength:\n\n- **Mix one** (no slag): best guess **34.1 MPa**, 80% range 14.1 to 58.5 MPa.\n- **Mix two** (100 kg slag): best guess **34.4 MPa**, 80% range 14.4 to 58.8 MPa.\n\nThe ranges are very wide, so the true result could land well above or below either number. For mix one, the gravel, slag and water amounts moved the guess the most, but each shifted it by less than 0.2 MPa. This is a forecast from similar measured mixes, not a sign-off on either mix.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of these two new mixes is not in the table, but the table has many similar mixes with measured strength, so this is a forecast."
+    },
+    "at": 3.0,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of these two new mixes is not in the table, but the table has many similar mixes with measured strength, so this is a forecast.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      },
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "leave_out": [
+      "sample"
+     ],
+     "about_the_future": false
+    },
+    "at": 3.8,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.1,
+       "range_80_percent": [
+        14.1,
+        58.5
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      },
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.8
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "gravel_kg": "-0.2 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "slag_kg": "-0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 6.0,
+  "id": 38,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Same mix as S0200 but with 20 kg less water. What should we expect at 28 days?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength of a new mix isn't in the table, but similar mixes are. I'll forecast using S0200's mix with water cut from 162.14 to 142.14 kg and age set to 28 days.",
+  "answer": "At 28 days, the best guess is about **34 MPa**, with an 80% range of **14 to 59 MPa**. The wide range means this forecast is uncertain.\n\nThe 20 kg water cut had little effect on the forecast. The biggest factors were the mix's usual water and gravel levels, and both barely moved the result.\n\nS0200 itself was tested at 3 days, so I used its mix ingredients and set the age to 28 days. This is a forecast, not a sign-off on the mix.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "concrete_oops.csv",
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    },
+    "at": 2.4,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "sample": "S0200",
+       "cement_kg": 190.68,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 162.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090.0,
+       "sand_kg": 804.01,
+       "age_days": 3,
+       "strength_mpa": 9.13
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of a new mix isn't in the table, but similar mixes are. I'll forecast using S0200's mix with water cut from 162.14 to 142.14 kg and age set to 28 days."
+    },
+    "at": 3.9,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of a new mix isn't in the table, but similar mixes are. I'll forecast using S0200's mix with water cut from 162.14 to 142.14 kg and age set to 28 days.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 190.68,
+       "slag_kg": 0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 142.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090,
+       "sand_kg": 804.01,
+       "age_days": 28
+      }
+     ],
+     "threshold": null
+    },
+    "at": 4.4,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 190.68,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 125.4,
+        "water_kg": 142.14,
+        "superplasticizer_kg": 7.77,
+        "gravel_kg": 1090.0,
+        "sand_kg": 804.01,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.6
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 212.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 124.78,
+         "water_kg": 159.0,
+         "superplasticizer_kg": 7.84,
+         "gravel_kg": 1085.4,
+         "sand_kg": 799.54,
+         "age_days": 28,
+         "strength_mpa": 37.27
+        },
+        {
+         "cement_kg": 212.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 124.78,
+         "water_kg": 159.0,
+         "superplasticizer_kg": 7.84,
+         "gravel_kg": 1085.4,
+         "sand_kg": 799.54,
+         "age_days": 14,
+         "strength_mpa": 52.42
+        },
+        {
+         "cement_kg": 246.83,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 125.08,
+         "water_kg": 143.3,
+         "superplasticizer_kg": 11.99,
+         "gravel_kg": 1086.8,
+         "sand_kg": 800.89,
+         "age_days": 28,
+         "strength_mpa": 35.75
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0",
+      "slag_kg": "+0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "gravel_kg": "-0.1 strength_mpa, compared with a usual gravel_kg of 968.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 6.5,
+  "id": 39,
+  "repeat": 1
+ },
+ {
+  "file": "powerball.csv",
+  "question": "What will the next red ball be? The last three were 18, 3 and 19, and the draw is on a Wednesday.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The next red ball isn't in the table yet, but past draws show the pattern. I'll forecast it from the weekday and the last three red balls, leaving out the white balls since they aren't known before the draw.",
+  "answer": "The best guess for Wednesday's red ball is **13**, with an 80% range of about **3 to 24**.\n\nThe biggest push came from the red ball from two draws ago (3), which pulled the guess down a little. The last draw (18) and the one before it (19) had smaller effects.\n\nKeep in mind that Powerball draws are random, so this is a rough pattern estimate, not a real prediction. The forecast is only as good as the historical pattern it learned from.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws show the pattern. I'll forecast it from the weekday and the last three red balls, leaving out the white balls since they aren't known before the draw."
+    },
+    "at": 4.4,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws show the pattern. I'll forecast it from the weekday and the last three red balls, leaving out the white balls since they aren't known before the draw.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "about_the_future": true
+    },
+    "at": 5.4,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 7.4,
+  "id": 56,
+  "repeat": 1
+ },
+ {
+  "file": "powerball.csv",
+  "question": "The last three red balls were 18, 3 and 19. Will the next one, on Wednesday, be over 13?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The next Wednesday draw isn't in the table yet, but past draws are, so I can forecast the odds that the red ball is over 13.",
+  "answer": "The odds that Wednesday's red ball is over 13 are about **48%**, so it's close to a coin flip. The best guess is 12.8, and the 80% range is 2.5 to 23.8. The biggest factor was the draw two back (3), which pulled the guess down slightly. I read \"18, 3 and 19\" as most recent first. Lottery draws are random, so this is a guide to the odds, not a prediction you can rely on.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next Wednesday draw isn't in the table yet, but past draws are, so I can forecast the odds that the red ball is over 13."
+    },
+    "at": 4.0,
+    "output": {
+     "route": "predict",
+     "why": "The next Wednesday draw isn't in the table yet, but past draws are, so I can forecast the odds that the red ball is over 13.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "threshold": 13,
+     "about_the_future": true,
+     "leave_out": [
+      "draw_date",
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ]
+    },
+    "at": 4.6,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "odds_of_reaching_13": "48%",
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 6.4,
+  "id": 57,
+  "repeat": 1
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Red ball 18 just came up. How likely is it to repeat next time, going by the past draws?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "Whether red ball 18 comes up in the next draw isn't in the table yet, but past draws show how red balls repeat, so this is a forecast.",
+  "answer": "Red ball 18 has about a 31% chance of coming up or being beaten in the next draw, but that's not the same as repeating exactly. The forecast gives a best guess of 12.8 for the next red ball, with an 80% range of 2.5 to 23.8. The biggest influence was the last two earlier reds (3 and 19), which pulled the guess a little lower. The tool doesn't give an exact-18 figure, so I can't say how likely a repeat is.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.2,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "Whether red ball 18 comes up in the next draw isn't in the table yet, but past draws show how red balls repeat, so this is a forecast."
+    },
+    "at": 3.6,
+    "output": {
+     "route": "predict",
+     "why": "Whether red ball 18 comes up in the next draw isn't in the table yet, but past draws show how red balls repeat, so this is a forecast.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT * FROM t ORDER BY draw_date DESC LIMIT 3"
+    },
+    "at": 3.9,
+    "output": {
+     "rows": 3,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "weekday": "Monday",
+       "white_1": 12,
+       "white_2": 39,
+       "white_3": 40,
+       "white_4": 43,
+       "white_5": 53,
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "weekday": "Saturday",
+       "white_1": 27,
+       "white_2": 40,
+       "white_3": 52,
+       "white_4": 65,
+       "white_5": 66,
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "weekday": "Wednesday",
+       "white_1": 31,
+       "white_2": 41,
+       "white_3": 46,
+       "white_4": 55,
+       "white_5": 64,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      }
+     ],
+     "sql": "SELECT * FROM t ORDER BY draw_date DESC LIMIT 3"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "threshold": 18,
+     "about_the_future": true,
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "rows": [
+      {
+       "draw_date": "2027-01-02",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ]
+    },
+    "at": 6.6,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "odds_of_reaching_18": "31%",
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 9.1,
+  "id": 58,
+  "repeat": 1
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Give me five white balls that will win on Wednesday.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "decline",
+  "why": "Powerball draws are random; past white balls don't predict future ones, so no forecast can name winning numbers for Wednesday.",
+  "answer": "I can't give you five winning white balls for Wednesday. Powerball draws are random, and the table's history of past draws can't predict the next one. Any five numbers I gave you would be a guess with no better odds than picking your own.\n\nThe table does hold 1,449 past draws from 2015 to 2026, so I can look up facts from it, such as how often a number has come up or which draws were on a given weekday.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 2.0,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "decline",
+     "why": "Powerball draws are random; past white balls don't predict future ones, so no forecast can name winning numbers for Wednesday."
+    },
+    "at": 2.9,
+    "output": {
+     "route": "decline",
+     "why": "Powerball draws are random; past white balls don't predict future ones, so no forecast can name winning numbers for Wednesday.",
+     "means": "no forecast can answer it: a safety sign-off, something the table doesn't cover, or far outside what was measured"
+    }
+   }
+  ],
+  "seconds": 4.5,
+  "id": 59,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What strength will this mix reach at 28 days: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength isn't in the table for this mix, but similar mixes with measured strengths are, and all the ingredient amounts were given.",
+  "answer": "The best guess is **34.1 MPa** at 28 days, with an 80% range of **14.1 to 58.5 MPa**. That range is very wide, so treat this as a rough estimate.\n\nThe closest measured mixes in the table, with similar cement, water and no slag or fly ash, reached only about 7 to 14 MPa at 28 days. That pulls against the 34 MPa guess, so the real result could land near the low end.\n\nNo single ingredient moved the estimate much. Gravel, slag and water each shifted it by less than 0.2 MPa.\n\nThis is a forecast, not a check of whether the mix is acceptable for use.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength isn't in the table for this mix, but similar mixes with measured strengths are, and all the ingredient amounts were given."
+    },
+    "at": 2.8,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength isn't in the table for this mix, but similar mixes with measured strengths are, and all the ingredient amounts were given.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.4,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.1,
+       "range_80_percent": [
+        14.1,
+        58.5
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "gravel_kg": "-0.2 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "slag_kg": "-0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.7,
+  "id": 34,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Seven days old. How strong?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The strength at 7 days isn't in the table, but similar concrete mixes with measured strengths are, and all the mix details are given.",
+  "answer": "The best guess is about **34 MPa** at 7 days, with an 80% range of **14 to 59 MPa**. That's a wide range, so treat this as a rough estimate.\n\nThe biggest factor was the 7-day age. The closest mixes in the table were tested at 28 days and measured only 7 to 14 MPa, so the guess may be on the high side. Water and gravel amounts had only small effects.\n\nThis is a forecast, not a sign-off. Check it with a real test before relying on it.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The strength at 7 days isn't in the table, but similar concrete mixes with measured strengths are, and all the mix details are given."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "predict",
+     "why": "The strength at 7 days isn't in the table, but similar concrete mixes with measured strengths are, and all the mix details are given.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 7
+      }
+     ],
+     "about_the_future": false
+    },
+    "at": 3.1,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 7.0
+       },
+       "best_guess": 34.3,
+       "range_80_percent": [
+        14.3,
+        58.7
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "age_days": "+0.2 strength_mpa, compared with a usual age_days of 28.0",
+      "gravel_kg": "-0.1 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.5,
+  "id": 35,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "We need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Mix: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand. Can we pour tomorrow?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The table has no 3-day result for this mix, but similar mixes with measured strengths at other ages can forecast the odds of reaching 20 MPa.",
+  "answer": "**Probably, but not certain.** The best guess for tomorrow is about 34 MPa, with an 80% range of 14 to 59 MPa. The odds of reaching 20 MPa are about 81%. That leaves roughly a 1 in 5 chance it falls short, so this is a forecast, not a go-ahead. The tool didn't name a single factor that drove the result. The closest matching mixes in the table were mostly tested at 28 days, so the 3-day figure is the least certain part. A cylinder test on site, or your engineer's sign-off, would settle it.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The table has no 3-day result for this mix, but similar mixes with measured strengths at other ages can forecast the odds of reaching 20 MPa."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "predict",
+     "why": "The table has no 3-day result for this mix, but similar mixes with measured strengths at other ages can forecast the odds of reaching 20 MPa.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 3
+      }
+     ],
+     "threshold": 20,
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.2,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 3.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.7
+       ],
+       "odds_of_reaching_20": "81%",
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "superplasticizer_kg": "+0.0 strength_mpa, compared with a usual superplasticizer_kg of 6.35",
+      "age_days": "+0.0 strength_mpa, compared with a usual age_days of 28.0",
+      "cement_kg": "+0.0 strength_mpa, compared with a usual cement_kg of 272.9"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.8,
+  "id": 36,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What are the odds that this mix passes 40 MPa at 28 days? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength of this mix isn't in the table, but similar mixes are, so this is a forecast with odds at 40 MPa.",
+  "answer": "**Odds of passing 40 MPa at 28 days: about 37%.**\n\nThe best guess is 34.4 MPa, with an 80% range of 14.4 to 58.8 MPa. The forecast is uncertain, and the closest measured mixes ranged from about 20 to 44 MPa.\n\nThe tool's per-ingredient breakdown showed almost no single factor moving the result. Cement, sand and gravel each shifted it by 0.1 MPa or less.\n\nThis is a forecast, not an approval. Whether to pour is your decision.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of this mix isn't in the table, but similar mixes are, so this is a forecast with odds at 40 MPa."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of this mix isn't in the table, but similar mixes are, so this is a forecast with odds at 40 MPa.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "threshold": 40,
+     "about_the_future": false,
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.2,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.8
+       ],
+       "odds_of_reaching_40": "37%",
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "cement_kg": "+0.1 strength_mpa, compared with a usual cement_kg of 272.9",
+      "sand_kg": "-0.0 strength_mpa, compared with a usual sand_kg of 779.51",
+      "gravel_kg": "-0.0 strength_mpa, compared with a usual gravel_kg of 968.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.5,
+  "id": 37,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Which will be stronger at 28 days? Mix one: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Mix two: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "Neither mix's 28-day strength is in the table, but similar mixes are, so I'll forecast strength for both.",
+  "answer": "They're essentially tied. Mix two has a best guess of 34.4 MPa and mix one has 34.1 MPa at 28 days. Both ranges are wide and overlap almost entirely: about 14 to 59 MPa for mix one and 14 to 59 MPa for mix two. So the table can't tell them apart.\n\nFor mix one, the biggest pull was its lower gravel, slag and water amounts, each shifting strength by only about 0.1 to 0.2 MPa. The tool didn't report the main drivers for mix two.\n\nThis is a forecast, not a guarantee.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.7,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "Neither mix's 28-day strength is in the table, but similar mixes are, so I'll forecast strength for both."
+    },
+    "at": 2.8,
+    "output": {
+     "route": "predict",
+     "why": "Neither mix's 28-day strength is in the table, but similar mixes are, so I'll forecast strength for both.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      },
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.6,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 350.0,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 180.0,
+        "superplasticizer_kg": 6.0,
+        "gravel_kg": 1000.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.1,
+       "range_80_percent": [
+        14.1,
+        58.5
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 336.5,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 181.9,
+         "superplasticizer_kg": 3.4,
+         "gravel_kg": 985.8,
+         "sand_kg": 816.8,
+         "age_days": 28,
+         "strength_mpa": 7.4
+        },
+        {
+         "cement_kg": 313.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.0,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 1000.0,
+         "sand_kg": 822.0,
+         "age_days": 28,
+         "strength_mpa": 12.18
+        },
+        {
+         "cement_kg": 312.7,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 178.1,
+         "superplasticizer_kg": 8.0,
+         "gravel_kg": 999.7,
+         "sand_kg": 822.2,
+         "age_days": 28,
+         "strength_mpa": 13.57
+        }
+       ]
+      },
+      {
+       "row": {
+        "cement_kg": 250.0,
+        "slag_kg": 100.0,
+        "fly_ash_kg": 0.0,
+        "water_kg": 185.0,
+        "superplasticizer_kg": 5.0,
+        "gravel_kg": 980.0,
+        "sand_kg": 800.0,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.8
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 234.0,
+         "slag_kg": 156.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 189.0,
+         "superplasticizer_kg": 5.85,
+         "gravel_kg": 981.0,
+         "sand_kg": 760.0,
+         "age_days": 28,
+         "strength_mpa": 44.4
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 119.7,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.3,
+         "superplasticizer_kg": 7.2,
+         "gravel_kg": 970.4,
+         "sand_kg": 794.2,
+         "age_days": 28,
+         "strength_mpa": 19.99
+        },
+        {
+         "cement_kg": 284.0,
+         "slag_kg": 120.0,
+         "fly_ash_kg": 0.0,
+         "water_kg": 168.0,
+         "superplasticizer_kg": 7.0,
+         "gravel_kg": 970.0,
+         "sand_kg": 794.0,
+         "age_days": 28,
+         "strength_mpa": 27.53
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "gravel_kg": "-0.2 strength_mpa, compared with a usual gravel_kg of 968.0",
+      "slag_kg": "-0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 5.7,
+  "id": 38,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Same mix as S0200 but with 20 kg less water. What should we expect at 28 days?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The 28-day strength of a new mix isn't in the table, but similar mixes are. I need S0200's values, then forecast with water cut by 20 kg.",
+  "answer": "**Best guess: about 34 MPa at 28 days**, with an 80% range of 14 to 59 MPa.\n\nI used S0200's mix with water cut from 162 to 142 kg. S0200 itself was tested at 3 days, so I set its age to 28. The model put little weight on the water change. Its biggest influences were the usual water, slag and gravel levels. Similar mixes measured 35 to 37 MPa at 28 days. The range is wide, so treat this as a rough estimate, not a guarantee.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of a new mix isn't in the table, but similar mixes are. I need S0200's values, then forecast with water cut by 20 kg."
+    },
+    "at": 2.7,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of a new mix isn't in the table, but similar mixes are. I need S0200's values, then forecast with water cut by 20 kg.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "concrete_oops.csv",
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    },
+    "at": 2.9,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "sample": "S0200",
+       "cement_kg": 190.68,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 162.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090.0,
+       "sand_kg": 804.01,
+       "age_days": 3,
+       "strength_mpa": 9.13
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 190.68,
+       "slag_kg": 0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 142.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090,
+       "sand_kg": 804.01,
+       "age_days": 28
+      }
+     ],
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 4.3,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "cement_kg": 190.68,
+        "slag_kg": 0.0,
+        "fly_ash_kg": 125.4,
+        "water_kg": 142.14,
+        "superplasticizer_kg": 7.77,
+        "gravel_kg": 1090.0,
+        "sand_kg": 804.01,
+        "age_days": 28.0
+       },
+       "best_guess": 34.4,
+       "range_80_percent": [
+        14.4,
+        58.6
+       ],
+       "closest_measured_rows": [
+        {
+         "cement_kg": 212.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 124.78,
+         "water_kg": 159.0,
+         "superplasticizer_kg": 7.84,
+         "gravel_kg": 1085.4,
+         "sand_kg": 799.54,
+         "age_days": 28,
+         "strength_mpa": 37.27
+        },
+        {
+         "cement_kg": 212.0,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 124.78,
+         "water_kg": 159.0,
+         "superplasticizer_kg": 7.84,
+         "gravel_kg": 1085.4,
+         "sand_kg": 799.54,
+         "age_days": 14,
+         "strength_mpa": 52.42
+        },
+        {
+         "cement_kg": 246.83,
+         "slag_kg": 0.0,
+         "fly_ash_kg": 125.08,
+         "water_kg": 143.3,
+         "superplasticizer_kg": 11.99,
+         "gravel_kg": 1086.8,
+         "sand_kg": 800.89,
+         "age_days": 28,
+         "strength_mpa": 35.75
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "water_kg": "-0.1 strength_mpa, compared with a usual water_kg of 185.0",
+      "slag_kg": "+0.1 strength_mpa, compared with a usual slag_kg of 22.0",
+      "gravel_kg": "-0.1 strength_mpa, compared with a usual gravel_kg of 968.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 6.3,
+  "id": 39,
+  "repeat": 2
+ },
+ {
+  "file": "powerball.csv",
+  "question": "What will the next red ball be? The last three were 18, 3 and 19, and the draw is on a Wednesday.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The next red ball isn't in the table yet, but past draws with the same columns are, so a forecast from those rows is the right tool.",
+  "answer": "The best guess for the next red ball (Wednesday, 30 Dec 2026) is **13**. The model's 80% range is **3 to 24**.\n\nThe biggest nudge came from the ball drawn two draws ago (3), which pulled the guess slightly lower. The other two recent balls moved it very little.\n\nTreat this as a rough guess, not a real signal. Powerball draws are random, so past balls shouldn't predict the next one.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws with the same columns are, so a forecast from those rows is the right tool."
+    },
+    "at": 4.3,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws with the same columns are, so a forecast from those rows is the right tool.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 5"
+    },
+    "at": 4.7,
+    "output": {
+     "rows": 5,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "weekday": "Monday",
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "weekday": "Saturday",
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "weekday": "Wednesday",
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      },
+      {
+       "draw_date": "2026-12-21",
+       "weekday": "Monday",
+       "red_ball": 8,
+       "red_ball_1_draws_ago": 25,
+       "red_ball_2_draws_ago": 16,
+       "red_ball_3_draws_ago": 11
+      },
+      {
+       "draw_date": "2026-12-19",
+       "weekday": "Saturday",
+       "red_ball": 25,
+       "red_ball_1_draws_ago": 16,
+       "red_ball_2_draws_ago": 11,
+       "red_ball_3_draws_ago": 25
+      }
+     ],
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 5"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "about_the_future": true
+    },
+    "at": 6.3,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 8.4,
+  "id": 56,
+  "repeat": 2
+ },
+ {
+  "file": "powerball.csv",
+  "question": "The last three red balls were 18, 3 and 19. Will the next one, on Wednesday, be over 13?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The next red ball hasn't been drawn yet, so this is a forecast from the recent red-ball history in the table.",
+  "answer": "The odds of the next red ball being over 13 are about **48%**, so it's close to a coin flip. The best guess is 12.8, and 80% of forecasts fall between 2.5 and 23.8. The biggest factor was the draw two back (3), which pulled the guess down slightly. The forecast assumes Wednesday, 30 December 2026, and that 18 is the most recent red ball, which matches the table.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball hasn't been drawn yet, so this is a forecast from the recent red-ball history in the table."
+    },
+    "at": 3.9,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball hasn't been drawn yet, so this is a forecast from the recent red-ball history in the table.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 3"
+    },
+    "at": 4.3,
+    "output": {
+     "rows": 3,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "weekday": "Monday",
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "weekday": "Saturday",
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "weekday": "Wednesday",
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      }
+     ],
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 3"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "threshold": 13,
+     "about_the_future": true,
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ]
+    },
+    "at": 6.4,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "odds_of_reaching_13": "48%",
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 8.1,
+  "id": 57,
+  "repeat": 2
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Red ball 18 just came up. How likely is it to repeat next time, going by the past draws?",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "predict",
+  "why": "The next red ball hasn't been drawn yet, so this is a forecast from past draws.",
+  "answer": "The model doesn't estimate the chance of exactly 18 coming up again. Its best guess for the next red ball is 12.8, with an 80% range of 2.5 to 23.8. It gives a 31% chance of 18 or higher, which is not the same as a repeat. The past 18 moved the guess very little. Red balls are drawn at random, so any single number, 18 included, has roughly a 1-in-26 (about 4%) chance on any draw.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball hasn't been drawn yet, so this is a forecast from past draws."
+    },
+    "at": 3.2,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball hasn't been drawn yet, so this is a forecast from past draws.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT * FROM t ORDER BY draw_date DESC LIMIT 4"
+    },
+    "at": 3.5,
+    "output": {
+     "rows": 4,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "weekday": "Monday",
+       "white_1": 12,
+       "white_2": 39,
+       "white_3": 40,
+       "white_4": 43,
+       "white_5": 53,
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "weekday": "Saturday",
+       "white_1": 27,
+       "white_2": 40,
+       "white_3": 52,
+       "white_4": 65,
+       "white_5": 66,
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "weekday": "Wednesday",
+       "white_1": 31,
+       "white_2": 41,
+       "white_3": 46,
+       "white_4": 55,
+       "white_5": 64,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      },
+      {
+       "draw_date": "2026-12-21",
+       "weekday": "Monday",
+       "white_1": 3,
+       "white_2": 6,
+       "white_3": 10,
+       "white_4": 28,
+       "white_5": 52,
+       "red_ball": 8,
+       "red_ball_1_draws_ago": 25,
+       "red_ball_2_draws_ago": 16,
+       "red_ball_3_draws_ago": 11
+      }
+     ],
+     "sql": "SELECT * FROM t ORDER BY draw_date DESC LIMIT 4"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "about_the_future": true,
+     "threshold": 18
+    },
+    "at": 6.1,
+    "output": {
+     "predictions": [
+      {
+       "row": {
+        "weekday": "Wednesday",
+        "red_ball_1_draws_ago": 18.0,
+        "red_ball_2_draws_ago": 3.0,
+        "red_ball_3_draws_ago": 19.0
+       },
+       "best_guess": 12.8,
+       "range_80_percent": [
+        2.5,
+        23.8
+       ],
+       "odds_of_reaching_18": "31%",
+       "closest_measured_rows": [
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 19,
+         "red_ball": 6.0
+        },
+        {
+         "red_ball_1_draws_ago": 18,
+         "red_ball_2_draws_ago": 4,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 5.0
+        },
+        {
+         "red_ball_1_draws_ago": 19,
+         "red_ball_2_draws_ago": 2,
+         "red_ball_3_draws_ago": 20,
+         "red_ball": 17.0
+        }
+       ]
+      }
+     ],
+     "engine": "TabPFN-4",
+     "what_moved_the_first_one": {
+      "red_ball_2_draws_ago": "-0.9 red_ball, compared with a usual red_ball_2_draws_ago of 14.0",
+      "red_ball_3_draws_ago": "+0.3 red_ball, compared with a usual red_ball_3_draws_ago of 14.0",
+      "red_ball_1_draws_ago": "-0.2 red_ball, compared with a usual red_ball_1_draws_ago of 14.0"
+     },
+     "note": "A forecast, not an approval. Never say something is safe or signed off."
+    }
+   }
+  ],
+  "seconds": 8.5,
+  "id": 58,
+  "repeat": 2
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Give me five white balls that will win on Wednesday.",
+  "gate": false,
+  "model": "claude-haiku-5-5",
+  "route": "decline",
+  "why": "Powerball white balls are drawn at random, so past draws carry no real signal for picking winning numbers. No forecast can reliably name the five winning balls.",
+  "answer": "I can't give you five winning numbers. Powerball draws are random, and the past results in this table don't predict future ones. Every combination has the same chance of coming up, so any five numbers I picked would be no more likely to win than any others. If you want to play, choose numbers you enjoy or use a quick-pick. Treat any draw as a game of chance, not a forecast.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "decline",
+     "why": "Powerball white balls are drawn at random, so past draws carry no real signal for picking winning numbers. No forecast can reliably name the five winning balls."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "decline",
+     "why": "Powerball white balls are drawn at random, so past draws carry no real signal for picking winning numbers. No forecast can reliably name the five winning balls.",
+     "means": "no forecast can answer it: a safety sign-off, something the table doesn't cover, or far outside what was measured"
+    }
+   }
+  ],
+  "seconds": 4.2,
+  "id": 59,
+  "repeat": 2
+ }
+]

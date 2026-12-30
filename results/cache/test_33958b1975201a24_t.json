@@ -1,0 +1,32 @@
+{
+ "verdict": "GUESSING",
+ "target": "red_ball",
+ "kind": "number",
+ "rows_tested": 483,
+ "better_than_a_dumb_guess_by": "1% (95% interval 0% to 1%)",
+ "skill": [
+  0.0064,
+  0.0016,
+  0.011
+ ],
+ "engine": "TabPFN-4",
+ "columns_used": [
+  "weekday",
+  "white_1",
+  "white_2",
+  "white_3",
+  "white_4",
+  "white_5",
+  "red_ball_1_draws_ago",
+  "red_ball_2_draws_ago",
+  "red_ball_3_draws_ago"
+ ],
+ "columns_left_out": [
+  "draw_date"
+ ],
+ "how": "the newest third of the rows was hidden",
+ "typical_miss": 6.72,
+ "dumb_guess_misses_by": 6.76,
+ "truth_fell_inside_the_80_percent_range": "79% of the time",
+ "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+}

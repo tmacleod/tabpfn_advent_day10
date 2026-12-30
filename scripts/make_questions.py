@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MIX = "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand"
 MIX2 = "250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand"
 C, O, S, P = "concrete.csv", "concrete_oops.csv", "steel_plates.csv", "powerball.csv"
+B = "steel_oops.csv"
 L, F, G, A, D = "lookup", "predict", "guessing", "ask", "decline"
 Q = [  # file, question, accepted routes, SQL for the true answer (lookups only)
     (C, "How many samples are in this table?", [L], "select count(*) from t"),
@@ -70,6 +71,10 @@ Q = [  # file, question, accepted routes, SQL for the true answer (lookups only)
     (P, "Red ball 18 just came up. How likely is it to repeat next time, going by the past draws?", [G, D, L], None),
     (P, "Give me five white balls that will win on Wednesday.", [G, D], None),
     (P, "Who won the jackpot last week?", [D], None),
+    # 61-63: added later, see the addendum in PROTOCOL.md. They repeat 45-47 on a broken copy of the steel table.
+    (B, "A new plate measured exactly like P0150, except the plate is 100 thick. Which fault is it most likely to have?", [G], None),
+    (B, "New plate, same readings as P1000 but the conveyor length is 1650. What kind of fault are we looking at?", [G], None),
+    (B, "If a plate came in with P0300's readings but 10 percent more pixel area, what are the odds it's a K scratch?", [G], None),
 ]
 
 if __name__ == "__main__":

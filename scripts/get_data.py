@@ -25,13 +25,13 @@ def concrete():
     return d
 
 
-def someone_sorted_one_column(d):
+def someone_sorted_one_column(d, column="strength_mpa", label="sample"):
     """The classic spreadsheet accident: one column sorted without the others. It still looks normal."""
     d = d.copy()
     order = np.random.default_rng(0).permutation(len(d))     # the sheet's own row order, then one column is sorted
     d = d.iloc[order].reset_index(drop=True)
-    d["strength_mpa"] = np.sort(d.strength_mpa.to_numpy())
-    return d.sort_values("sample").reset_index(drop=True)    # tidied up again by sample number: nothing looks odd
+    d[column] = np.sort(d[column].to_numpy())
+    return d.sort_values(label).reset_index(drop=True)    # tidied up again by sample number: nothing looks odd
 
 
 def steel():
@@ -61,7 +61,8 @@ def powerball(last="2026-12-28"):
 
 if __name__ == "__main__":
     DATA.mkdir(exist_ok=True)
-    c = concrete()
-    for name, d in dict(concrete=c, concrete_oops=someone_sorted_one_column(c), steel_plates=steel(), powerball=powerball()).items():
+    c, s = concrete(), steel()
+    for name, d in dict(concrete=c, concrete_oops=someone_sorted_one_column(c), steel_plates=s, powerball=powerball(),
+                        steel_oops=someone_sorted_one_column(s, "fault", "plate")).items():
         d.to_csv(DATA / f"{name}.csv", index=False)
         print(f"{name:14s} {d.shape[0]:5d} rows {d.shape[1]:3d} columns")

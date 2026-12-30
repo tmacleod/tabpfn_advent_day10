@@ -1,7 +1,6 @@
 """The model behind the forecasts: TabPFN-4 over its API, or a free local stand-in (POUR_ENGINE=free)."""
 import json
 import os
-import re
 import time
 from pathlib import Path
 
@@ -46,13 +45,12 @@ def forecast(Xa, ya, Xb, classify):
 
 
 def _tabpfn(Xa, ya, Xb, classify):
-    from tabpfn_client import TabPFNClassifier, TabPFNRegressor, config
+    from tabpfn_client import TabPFNClassifier, TabPFNRegressor
     from tabpfn_client.cost import estimate_cost
     quote = int(estimate_cost(Xa, Xb).estimated_cost)
     if spent() + quote > BUDGET:
         raise RuntimeError(f"stopped before spending: this needs {quote:,} tokens and {BUDGET - spent():,} are left in the budget")
-    used = lambda: int(re.search(r"used (\d+)", config.get_api_usage()).group(1))
-    before, t0 = used(), time.perf_counter()
+    t0 = time.perf_counter()
     if classify:
         m = TabPFNClassifier(model_path="v4_default", random_state=0).fit(Xa, ya)
         out = [str(c) for c in m.classes_], np.asarray(m.predict_proba(Xb))
@@ -61,7 +59,7 @@ def _tabpfn(Xa, ya, Xb, classify):
         out = GRID, np.sort(np.asarray(m.predict(Xb, output_type="quantiles", quantiles=GRID)).T, axis=1)
     CACHE.mkdir(exist_ok=True)
     with (CACHE / "ledger.jsonl").open("a") as f:
-        f.write(json.dumps(dict(train=len(Xa), test=len(Xb), columns=Xa.shape[1], quote=quote, tokens=used() - before,
+        f.write(json.dumps(dict(train=len(Xa), test=len(Xb), columns=Xa.shape[1], tokens=quote,
                                 seconds=round(time.perf_counter() - t0, 1), when=time.strftime("%Y-%m-%dT%H:%M:%S%z"))) + "\n")
     return out
 

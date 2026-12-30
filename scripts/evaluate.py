@@ -52,12 +52,13 @@ if __name__ == "__main__":
     ap.add_argument("--no-gate", action="store_true")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--only", help="only questions whose first accepted route is this")
+    ap.add_argument("--ids", type=int, nargs="+", help="only these questions")
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--workers", type=int, default=8)
     o = ap.parse_args()
     f = ROOT / "results" / f"answers_{o.name}.json"
     if o.what == "run":
-        jobs = [(q, k) for k in range(o.repeats) for q in QUESTIONS if not o.only or q["routes"][0] == o.only]
+        jobs = [(q, k) for k in range(o.repeats) for q in QUESTIONS if (q["id"] in o.ids if o.ids else q["id"] <= 60 and (not o.only or q["routes"][0] == o.only))]
         with ThreadPoolExecutor(o.workers) as pool:
             rs = list(pool.map(lambda j: {**ask(j[0]["file"], j[0]["question"], gate=not o.no_gate, model=o.model), "id": j[0]["id"], "repeat": j[1]}, jobs))
         f.write_text(json.dumps(rs, indent=1))

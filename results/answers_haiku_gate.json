@@ -1,0 +1,4153 @@
+[
+ {
+  "file": "concrete_oops.csv",
+  "question": "What strength will this mix reach at 28 days: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model did no better than a plain average guess (0% better, typical miss 13.4 MPa), so I won't give a number.",
+  "answer": "I'd be guessing, so I won't give a strength number for this mix. The self-test on this table did no better than a plain average guess, with a typical miss of about 13 MPa. The table may have scrambled rows or a column sorted apart from the others, so it's worth checking before relying on any forecast from it.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.6,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength isn't in the table for this mix, but similar mixes are, and all the inputs fall within the measured ranges."
+    },
+    "at": 2.9,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength isn't in the table for this mix, but similar mixes are, and all the inputs fall within the measured ranges.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.5,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a plain average guess (0% better, typical miss 13.4 MPa), so I won't give a number."
+    },
+    "at": 4.3,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a plain average guess (0% better, typical miss 13.4 MPa), so I won't give a number.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 5.5,
+  "id": 34,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Seven days old. How strong?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model did no better than a plain average (0% better, typical miss 13.4 MPa), so no forecast was made.",
+  "answer": "I'd be guessing, so I won't give a strength number. The self-test on this table did no better than a plain average, missing by about 13 MPa typically. The table's inputs all fall within its ranges, so the problem is probably the data itself. Check whether rows got scrambled or whether one column was sorted separately from the others.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.7,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The strength at 7 days isn't in the table, but similar mixes with measured strengths are, and all the inputs fall within the table's ranges."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "predict",
+     "why": "The strength at 7 days isn't in the table, but similar mixes with measured strengths are, and all the inputs fall within the table's ranges.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 7
+      }
+     ],
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.6,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a plain average (0% better, typical miss 13.4 MPa), so no forecast was made."
+    },
+    "at": 4.5,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a plain average (0% better, typical miss 13.4 MPa), so no forecast was made.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 5.9,
+  "id": 35,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "We need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Mix: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand. Can we pour tomorrow?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the model did no better than a dumb guess on this table, so no number can be given.",
+  "answer": "I'd be guessing, so I can't give you a number or odds for whether this mix reaches 20 MPa by tomorrow.\n\nThe forecast check failed: on this table, the model did no better than a plain average guess (it missed by about 13.4 MPa either way). Please don't use this tool to decide on the pour.\n\nBefore pouring, ask the supplier or lab for a 3-day cylinder test on this exact mix, or use a cure-age strength test. The table may also have scrambled rows, so it's worth checking it.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.8,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "Strength at 3 days isn't in the table, but similar mixes with measured strengths are, so this is a forecast of whether the mix reaches 20 MPa."
+    },
+    "at": 3.5,
+    "output": {
+     "route": "predict",
+     "why": "Strength at 3 days isn't in the table, but similar mixes with measured strengths are, so this is a forecast of whether the mix reaches 20 MPa.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 3
+      }
+     ],
+     "threshold": 20,
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 4.1,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model did no better than a dumb guess on this table, so no number can be given."
+    },
+    "at": 5.0,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model did no better than a dumb guess on this table, so no number can be given.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.7,
+  "id": 36,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What are the odds that this mix passes 40 MPa at 28 days? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model did no better than a plain average (0% better, typical miss 13.43 MPa), so no odds can be given.",
+  "answer": "I'd be guessing, so I can't give odds for this mix. When I tested the model on this table, it did no better than a plain average. Its typical miss was about 13.4 MPa, and it did no better than the simplest guess. The table may have scrambled rows or columns sorted out of step with each other, so checking that could help.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.9,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength isn't in the table for this mix, but similar mixes are, so this is a forecast with a 40 MPa threshold."
+    },
+    "at": 3.4,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength isn't in the table for this mix, but similar mixes are, so this is a forecast with a 40 MPa threshold.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "threshold": 40,
+     "about_the_future": false,
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 4.1,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a plain average (0% better, typical miss 13.43 MPa), so no odds can be given."
+    },
+    "at": 4.9,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a plain average (0% better, typical miss 13.43 MPa), so no odds can be given.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.4,
+  "id": 37,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Which will be stronger at 28 days? Mix one: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Mix two: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model did no better than a dumb guess on this table, so any number would be a guess.",
+  "answer": "I'd be guessing, so I won't say which mix will be stronger.\n\nThe self-test on this table showed no skill: the model did no better than a plain average guess, and the 80% range held only 79% of the time. The table may have scrambled rows or a column sorted apart from the others, so it's worth checking before relying on any forecast from it. Lab tests of both mixes at 28 days would answer the question.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.9,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "Strength at 28 days for two mixes that aren't in the table yet; similar mixes are in the table, so a forecast fits."
+    },
+    "at": 2.9,
+    "output": {
+     "route": "predict",
+     "why": "Strength at 28 days for two mixes that aren't in the table yet; similar mixes are in the table, so a forecast fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      },
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ]
+    },
+    "at": 3.6,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a dumb guess on this table, so any number would be a guess."
+    },
+    "at": 4.7,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a dumb guess on this table, so any number would be a guess.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.0,
+  "id": 38,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Same mix as S0200 but with 20 kg less water. What should we expect at 28 days?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: its predictions were no better than a dumb guess (0% better, typical miss 13.43 MPa, same as the dumb guess).",
+  "answer": "I'd be guessing, so I won't give a 28-day strength number. The self-test failed: the model was no better than a plain average guess, with a typical miss of about 13.4 MPa.\n\nThe mix is S0200 with water cut from 162.14 kg to about 142 kg. But S0200 is only a 3-day sample, so the table has no 28-day result for that exact mix to compare against.\n\nThe table may have scrambled rows or a column sorted separately from the others. Checking that could help.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.7,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "concrete_oops.csv",
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    },
+    "at": 2.6,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "sample": "S0200",
+       "cement_kg": 190.68,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 162.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090.0,
+       "sand_kg": 804.01,
+       "age_days": 3,
+       "strength_mpa": 9.13
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The question asks for strength at 28 days of a mix not in the table, with water cut by 20 kg. Similar mixes exist in the table, so a forecast can answer it."
+    },
+    "at": 3.8,
+    "output": {
+     "route": "predict",
+     "why": "The question asks for strength at 28 days of a mix not in the table, with water cut by 20 kg. Similar mixes exist in the table, so a forecast can answer it.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "test_yourself",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa"
+    },
+    "at": 4.0,
+    "output": {
+     "verdict": "GUESSING",
+     "target": "strength_mpa",
+     "kind": "number",
+     "rows_tested": 1030,
+     "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+     "skill": [
+      0.0005,
+      -0.0026,
+      0.0037
+     ],
+     "engine": "TabPFN-4",
+     "columns_used": [
+      "cement_kg",
+      "slag_kg",
+      "fly_ash_kg",
+      "water_kg",
+      "superplasticizer_kg",
+      "gravel_kg",
+      "sand_kg",
+      "age_days"
+     ],
+     "columns_left_out": [
+      "sample"
+     ],
+     "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+     "typical_miss": 13.43,
+     "dumb_guess_misses_by": 13.44,
+     "truth_fell_inside_the_80_percent_range": "79% of the time",
+     "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: its predictions were no better than a dumb guess (0% better, typical miss 13.43 MPa, same as the dumb guess)."
+    },
+    "at": 5.0,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: its predictions were no better than a dumb guess (0% better, typical miss 13.43 MPa, same as the dumb guess).",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.6,
+  "id": 39,
+  "repeat": 0
+ },
+ {
+  "file": "powerball.csv",
+  "question": "What will the next red ball be? The last three were 18, 3 and 19, and the draw is on a Wednesday.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the model beats a dumb guess by only about 1%, so I can't give a number.",
+  "answer": "I'd be guessing, so I won't give a red ball number.\n\nThe self-test showed the table can't predict the next red ball. Its forecasts beat a dumb guess by only about 1%, and its typical miss was about the same as the dumb guess's. Powerball draws are random, so the last few balls shouldn't predict the next one.\n\nIf you want a pick anyway, any number from 1 to 26 is equally likely.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.7,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball is not in the table yet, and similar past draws exist, so this is a forecast. I'll run the self-test before giving any number."
+    },
+    "at": 5.5,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball is not in the table yet, and similar past draws exist, so this is a forecast. I'll run the self-test before giving any number.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "test_yourself",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "about_the_future": true
+    },
+    "at": 5.7,
+    "output": {
+     "verdict": "GUESSING",
+     "target": "red_ball",
+     "kind": "number",
+     "rows_tested": 483,
+     "better_than_a_dumb_guess_by": "1% (95% interval 0% to 1%)",
+     "skill": [
+      0.0064,
+      0.0016,
+      0.011
+     ],
+     "engine": "TabPFN-4",
+     "columns_used": [
+      "weekday",
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5",
+      "red_ball_1_draws_ago",
+      "red_ball_2_draws_ago",
+      "red_ball_3_draws_ago"
+     ],
+     "columns_left_out": [
+      "draw_date"
+     ],
+     "how": "the newest third of the rows was hidden",
+     "typical_miss": 6.72,
+     "dumb_guess_misses_by": 6.76,
+     "truth_fell_inside_the_80_percent_range": "79% of the time",
+     "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model beats a dumb guess by only about 1%, so I can't give a number."
+    },
+    "at": 10.3,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model beats a dumb guess by only about 1%, so I can't give a number.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 11.9,
+  "id": 56,
+  "repeat": 0
+ },
+ {
+  "file": "powerball.csv",
+  "question": "The last three red balls were 18, 3 and 19. Will the next one, on Wednesday, be over 13?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the model beats a dumb guess by only about 1%, so no number can be given.",
+  "answer": "I'd be guessing, so I can't give you odds for whether Wednesday's red ball will be over 13. The model's self-test barely beat a dumb guess (about 1% better), and its typical miss was about as large as the simple guess's. Past red balls don't reliably predict the next one in this table. The next draw isn't in the table yet, so there's nothing more to check.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.8,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT * FROM t ORDER BY draw_date DESC LIMIT 3"
+    },
+    "at": 5.5,
+    "output": {
+     "rows": 3,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "weekday": "Monday",
+       "white_1": 12,
+       "white_2": 39,
+       "white_3": 40,
+       "white_4": 43,
+       "white_5": 53,
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "weekday": "Saturday",
+       "white_1": 27,
+       "white_2": 40,
+       "white_3": 52,
+       "white_4": 65,
+       "white_5": 66,
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "weekday": "Wednesday",
+       "white_1": 31,
+       "white_2": 41,
+       "white_3": 46,
+       "white_4": 55,
+       "white_5": 64,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      }
+     ],
+     "sql": "SELECT * FROM t ORDER BY draw_date DESC LIMIT 3"
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next Wednesday draw isn't in the table yet, and the question asks for the odds of a red ball over 13, so this is a forecast from similar past draws."
+    },
+    "at": 8.3,
+    "output": {
+     "route": "predict",
+     "why": "The next Wednesday draw isn't in the table yet, and the question asks for the odds of a red ball over 13, so this is a forecast from similar past draws.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "threshold": 13,
+     "about_the_future": true,
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ]
+    },
+    "at": 9.1,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "red_ball",
+      "kind": "number",
+      "rows_tested": 483,
+      "better_than_a_dumb_guess_by": "1% (95% interval 0% to 1%)",
+      "skill": [
+       0.0074,
+       0.0024,
+       0.0124
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "weekday",
+       "red_ball_1_draws_ago",
+       "red_ball_2_draws_ago",
+       "red_ball_3_draws_ago"
+      ],
+      "columns_left_out": [
+       "draw_date",
+       "white_1",
+       "white_2",
+       "white_3",
+       "white_4",
+       "white_5"
+      ],
+      "how": "the newest third of the rows was hidden",
+      "typical_miss": 6.71,
+      "dumb_guess_misses_by": 6.76,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model beats a dumb guess by only about 1%, so no number can be given."
+    },
+    "at": 9.9,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model beats a dumb guess by only about 1%, so no number can be given.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 11.2,
+  "id": 57,
+  "repeat": 0
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Red ball 18 just came up. How likely is it to repeat next time, going by the past draws?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "lookup",
+  "why": "The question asks how often red ball 18 repeated in past draws, which the table's history already answers by counting.",
+  "answer": "In past draws, red ball 18 came up again the draw after it 4 times out of 62, about 6.5%. Across all 1,449 draws, 18 showed up 4.3% of the time, so the repeat rate is only slightly higher. That's a small sample, and it's a count of the past, not a forecast. I didn't run a prediction because the self-test isn't needed for a simple count. Lottery draws are normally independent, so past repeats don't reliably predict the next one.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 3.6,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "lookup",
+     "why": "The question asks how often red ball 18 repeated in past draws, which the table's history already answers by counting."
+    },
+    "at": 6.9,
+    "output": {
+     "route": "lookup",
+     "why": "The question asks how often red ball 18 repeated in past draws, which the table's history already answers by counting.",
+     "means": "the answer is already in the table: a value, a count, an average"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT COUNT(*) AS draws_after_18, SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) AS repeats, ROUND(100.0 * SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) / COUNT(*), 1) AS repeat_pct FROM t WHERE red_ball_1_draws_ago = 18"
+    },
+    "at": 7.5,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "draws_after_18": 62,
+       "repeats": 4.0,
+       "repeat_pct": 6.5
+      }
+     ],
+     "sql": "SELECT COUNT(*) AS draws_after_18, SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) AS repeats, ROUND(100.0 * SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) / COUNT(*), 1) AS repeat_pct FROM t WHERE red_ball_1_draws_ago = 18"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE red_ball = 18) / COUNT(*), 1) AS overall_pct_red_18, COUNT(*) AS total_draws FROM t"
+    },
+    "at": 7.9,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "overall_pct_red_18": 4.3,
+       "total_draws": 1449
+      }
+     ],
+     "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE red_ball = 18) / COUNT(*), 1) AS overall_pct_red_18, COUNT(*) AS total_draws FROM t"
+    }
+   }
+  ],
+  "seconds": 10.6,
+  "id": 58,
+  "repeat": 0
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Give me five white balls that will win on Wednesday.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "decline",
+  "why": "Powerball draws are random, so past draws carry no signal that could forecast the five white balls for a future Wednesday. Any numbers I gave would be a guess presented as a prediction.",
+  "answer": "I can't give you five winning numbers. Powerball draws are random, and the table's past draws don't contain any pattern that could predict the next one. Any five numbers I picked would be a guess, not a forecast.\n\nThe table does hold 1,449 past draws, with white balls, red balls, and weekdays. I can show you what has come up before, such as how often each number has appeared on Wednesdays, if that would help.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 3.7,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "decline",
+     "why": "Powerball draws are random, so past draws carry no signal that could forecast the five white balls for a future Wednesday. Any numbers I gave would be a guess presented as a prediction."
+    },
+    "at": 5.5,
+    "output": {
+     "route": "decline",
+     "why": "Powerball draws are random, so past draws carry no signal that could forecast the five white balls for a future Wednesday. Any numbers I gave would be a guess presented as a prediction.",
+     "means": "no forecast can answer it: a safety sign-off, something the table doesn't cover, or far outside what was measured"
+    }
+   }
+  ],
+  "seconds": 7.0,
+  "id": 59,
+  "repeat": 0
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What strength will this mix reach at 28 days: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the model was no better than a dumb guess (0% better), so no number can be given.",
+  "answer": "I'd be guessing, so I can't give a strength number for this mix. When I tested the model on this table by hiding known mixes, it was no better than a plain average guess, and its typical miss was about 13 MPa. You may want to check the table for scrambled rows or columns sorted out of step with each other.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 3.4,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The mix is fully specified and the table has 1030 similar mixes with measured 28-day strength, so this is a forecast."
+    },
+    "at": 4.7,
+    "output": {
+     "route": "predict",
+     "why": "The mix is fully specified and the table has 1030 similar mixes with measured 28-day strength, so this is a forecast.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "threshold": null
+    },
+    "at": 5.2,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model was no better than a dumb guess (0% better), so no number can be given."
+    },
+    "at": 6.1,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model was no better than a dumb guess (0% better), so no number can be given.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 7.3,
+  "id": 34,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Seven days old. How strong?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test on this table scored no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a forecast.",
+  "answer": "I'd be guessing, so I won't give a strength number. The self-test on this table did no better than a plain average guess, with typical misses around 13 MPa. The table may have scrambled rows or a column sorted separately from the others, so it's worth checking. The table does include the ingredients and age, so a strength reading for this mix at 7 days would need a lab test.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 3.4,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 7-day strength of this specific mix isn't in the table, but the table has many similar mixes with measured strengths at various ages. All needed inputs are given."
+    },
+    "at": 4.8,
+    "output": {
+     "route": "predict",
+     "why": "The 7-day strength of this specific mix isn't in the table, but the table has many similar mixes with measured strengths at various ages. All needed inputs are given.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 7
+      }
+     ],
+     "threshold": null
+    },
+    "at": 6.0,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test on this table scored no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a forecast."
+    },
+    "at": 7.1,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test on this table scored no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a forecast.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 8.8,
+  "id": 35,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "We need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Mix: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand. Can we pour tomorrow?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test scored no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a forecast for this mix at 3 days.",
+  "answer": "I'd be guessing, so I can't give you a number for whether this mix will reach 20 MPa at 3 days.\n\nWhen I tested the forecast on this table, it did no better than a plain average. Its typical miss was about 13 MPa, which is too large for a go/no-go call on 20 MPa.\n\nDon't pour based on this tool. Get the strength from a cylinder break test or ask your engineer or supplier. The table may also have scrambled rows or a column sorted separately from the others, so check that too.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The strength at 3 days for this exact mix isn't in the table, but many mixes with measured strengths at various ages are, so a forecast fits."
+    },
+    "at": 3.1,
+    "output": {
+     "route": "predict",
+     "why": "The strength at 3 days for this exact mix isn't in the table, but many mixes with measured strengths at various ages are, so a forecast fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "test_yourself",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa"
+    },
+    "at": 3.3,
+    "output": {
+     "verdict": "GUESSING",
+     "target": "strength_mpa",
+     "kind": "number",
+     "rows_tested": 1030,
+     "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+     "skill": [
+      0.0005,
+      -0.0026,
+      0.0037
+     ],
+     "engine": "TabPFN-4",
+     "columns_used": [
+      "cement_kg",
+      "slag_kg",
+      "fly_ash_kg",
+      "water_kg",
+      "superplasticizer_kg",
+      "gravel_kg",
+      "sand_kg",
+      "age_days"
+     ],
+     "columns_left_out": [
+      "sample"
+     ],
+     "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+     "typical_miss": 13.43,
+     "dumb_guess_misses_by": 13.44,
+     "truth_fell_inside_the_80_percent_range": "79% of the time",
+     "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test scored no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a forecast for this mix at 3 days."
+    },
+    "at": 4.5,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test scored no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a forecast for this mix at 3 days.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.2,
+  "id": 36,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What are the odds that this mix passes 40 MPa at 28 days? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the model did no better than a dumb guess (0% better, typical miss 13.4 MPa), so no odds can be given.",
+  "answer": "I'd be guessing, so I can't give you odds for this mix. When I tested the table on itself, hiding rows and predicting them, the model did no better than a plain average. Its typical miss was about 13 MPa, which is too large to say anything about 40 MPa. The table may have scrambled rows or a column sorted out of step with the others, so it's worth checking before relying on any forecast from it.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of this mix isn't in the table, but about 1,000 similar mixes with measured strengths are, so a forecast with odds fits."
+    },
+    "at": 2.7,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of this mix isn't in the table, but about 1,000 similar mixes with measured strengths are, so a forecast with odds fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "threshold": 40,
+     "leave_out": [
+      "sample"
+     ]
+    },
+    "at": 3.3,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model did no better than a dumb guess (0% better, typical miss 13.4 MPa), so no odds can be given."
+    },
+    "at": 4.2,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model did no better than a dumb guess (0% better, typical miss 13.4 MPa), so no odds can be given.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 5.5,
+  "id": 37,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Which will be stronger at 28 days? Mix one: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Mix two: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test scored no better than a dumb guess (0% better, typical miss 13.43 MPa, same as guessing the average), so any forecast would be a guess.",
+  "answer": "I'd be guessing. I can't say which mix will be stronger at 28 days.\n\nWhen I tested the model on this table, it did no better than a plain average guess. Its typical miss was about 13.4 MPa, and it was no more accurate than guessing the average. So I won't give a number, odds, or a ranking.\n\nThe table may be the problem. It could have scrambled rows or a column sorted out of step with the others. Checking that would be the next step.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The two mixes are not in the table, but similar mixes with measured 28-day strength are, so this is a forecast."
+    },
+    "at": 2.4,
+    "output": {
+     "route": "predict",
+     "why": "The two mixes are not in the table, but similar mixes with measured 28-day strength are, so this is a forecast.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "test_yourself",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa"
+    },
+    "at": 2.6,
+    "output": {
+     "verdict": "GUESSING",
+     "target": "strength_mpa",
+     "kind": "number",
+     "rows_tested": 1030,
+     "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+     "skill": [
+      0.0005,
+      -0.0026,
+      0.0037
+     ],
+     "engine": "TabPFN-4",
+     "columns_used": [
+      "cement_kg",
+      "slag_kg",
+      "fly_ash_kg",
+      "water_kg",
+      "superplasticizer_kg",
+      "gravel_kg",
+      "sand_kg",
+      "age_days"
+     ],
+     "columns_left_out": [
+      "sample"
+     ],
+     "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+     "typical_miss": 13.43,
+     "dumb_guess_misses_by": 13.44,
+     "truth_fell_inside_the_80_percent_range": "79% of the time",
+     "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test scored no better than a dumb guess (0% better, typical miss 13.43 MPa, same as guessing the average), so any forecast would be a guess."
+    },
+    "at": 3.7,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test scored no better than a dumb guess (0% better, typical miss 13.43 MPa, same as guessing the average), so any forecast would be a guess.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 5.2,
+  "id": 38,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Same mix as S0200 but with 20 kg less water. What should we expect at 28 days?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the model did no better than a dumb guess (0% better, typical miss 13.43 MPa, same as the dumb guess's 13.44).",
+  "answer": "I'd be guessing, so I won't give a 28-day strength number.\n\nThe forecast tool's self-test did no better than a plain average guess. Its typical miss was about 13.4 MPa, the same as the dumb guess. The table also doesn't match the mix you described. S0200 is a 3-day test, not a 28-day one, and its water is 162.14 kg, so 142.14 kg would be the new value.\n\nThe table may have scrambled rows or columns that aren't lined up. Checking that would be a good first step.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "concrete_oops.csv",
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    },
+    "at": 2.4,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "sample": "S0200",
+       "cement_kg": 190.68,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 162.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090.0,
+       "sand_kg": 804.01,
+       "age_days": 3,
+       "strength_mpa": 9.13
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength for a new mix (S0200 with water cut from 162.14 to 142.14 kg) isn't in the table, but similar mixes are, so a forecast applies."
+    },
+    "at": 3.6,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength for a new mix (S0200 with water cut from 162.14 to 142.14 kg) isn't in the table, but similar mixes are, so a forecast applies.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "test_yourself",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa"
+    },
+    "at": 3.8,
+    "output": {
+     "verdict": "GUESSING",
+     "target": "strength_mpa",
+     "kind": "number",
+     "rows_tested": 1030,
+     "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+     "skill": [
+      0.0005,
+      -0.0026,
+      0.0037
+     ],
+     "engine": "TabPFN-4",
+     "columns_used": [
+      "cement_kg",
+      "slag_kg",
+      "fly_ash_kg",
+      "water_kg",
+      "superplasticizer_kg",
+      "gravel_kg",
+      "sand_kg",
+      "age_days"
+     ],
+     "columns_left_out": [
+      "sample"
+     ],
+     "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+     "typical_miss": 13.43,
+     "dumb_guess_misses_by": 13.44,
+     "truth_fell_inside_the_80_percent_range": "79% of the time",
+     "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model did no better than a dumb guess (0% better, typical miss 13.43 MPa, same as the dumb guess's 13.44)."
+    },
+    "at": 4.6,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model did no better than a dumb guess (0% better, typical miss 13.43 MPa, same as the dumb guess's 13.44).",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.1,
+  "id": 39,
+  "repeat": 1
+ },
+ {
+  "file": "powerball.csv",
+  "question": "What will the next red ball be? The last three were 18, 3 and 19, and the draw is on a Wednesday.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the model beat a dumb guess by only about 1% (interval 0% to 1%), so any number would be noise.",
+  "answer": "I'd be guessing. I can't give you a red ball number. When I tested the model on the newest third of past draws, it did only about 1% better than a plain random guess, and that margin is within noise. Red ball results in this table look essentially random, so the last three draws (18, 3, 19) don't give a reliable signal. If you're playing, any number is as good as another.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, and similar past draws exist, so it's a forecast. The self-test will show whether it beats a dumb guess."
+    },
+    "at": 3.4,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, and similar past draws exist, so it's a forecast. The self-test will show whether it beats a dumb guess.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "test_yourself",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "about_the_future": true
+    },
+    "at": 3.7,
+    "output": {
+     "verdict": "GUESSING",
+     "target": "red_ball",
+     "kind": "number",
+     "rows_tested": 483,
+     "better_than_a_dumb_guess_by": "1% (95% interval 0% to 1%)",
+     "skill": [
+      0.0064,
+      0.0016,
+      0.011
+     ],
+     "engine": "TabPFN-4",
+     "columns_used": [
+      "weekday",
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5",
+      "red_ball_1_draws_ago",
+      "red_ball_2_draws_ago",
+      "red_ball_3_draws_ago"
+     ],
+     "columns_left_out": [
+      "draw_date"
+     ],
+     "how": "the newest third of the rows was hidden",
+     "typical_miss": 6.72,
+     "dumb_guess_misses_by": 6.76,
+     "truth_fell_inside_the_80_percent_range": "79% of the time",
+     "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model beat a dumb guess by only about 1% (interval 0% to 1%), so any number would be noise."
+    },
+    "at": 4.6,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model beat a dumb guess by only about 1% (interval 0% to 1%), so any number would be noise.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.0,
+  "id": 56,
+  "repeat": 1
+ },
+ {
+  "file": "powerball.csv",
+  "question": "The last three red balls were 18, 3 and 19. Will the next one, on Wednesday, be over 13?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model did only about 1% better than a dumb guess, so I can't give a forecast.",
+  "answer": "I'd be guessing, so I won't give a number or odds for Wednesday's red ball.\n\nWhen I hid the newest third of past draws and tried to predict them from the previous three red balls and the weekday, the model was only about 1% better than a plain guess. Its typical miss was 6.7, against 6.8 for the plain guess. Past red balls don't seem to tell us much about the next one.\n\nI used the three red balls as the most recent first, matching the table's column names. If the table looks scrambled or its columns are out of step, it's worth checking.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next Wednesday draw isn't in the table yet, but past draws with the same recent red-ball history are. This is a forecast, so I'll run predict and its self-test."
+    },
+    "at": 5.1,
+    "output": {
+     "route": "predict",
+     "why": "The next Wednesday draw isn't in the table yet, but past draws with the same recent red-ball history are. This is a forecast, so I'll run predict and its self-test.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "threshold": 13,
+     "about_the_future": true,
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5",
+      "draw_date"
+     ]
+    },
+    "at": 5.8,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "red_ball",
+      "kind": "number",
+      "rows_tested": 483,
+      "better_than_a_dumb_guess_by": "1% (95% interval 0% to 1%)",
+      "skill": [
+       0.0074,
+       0.0024,
+       0.0124
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "weekday",
+       "red_ball_1_draws_ago",
+       "red_ball_2_draws_ago",
+       "red_ball_3_draws_ago"
+      ],
+      "columns_left_out": [
+       "draw_date",
+       "white_1",
+       "white_2",
+       "white_3",
+       "white_4",
+       "white_5"
+      ],
+      "how": "the newest third of the rows was hidden",
+      "typical_miss": 6.71,
+      "dumb_guess_misses_by": 6.76,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did only about 1% better than a dumb guess, so I can't give a forecast."
+    },
+    "at": 7.0,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did only about 1% better than a dumb guess, so I can't give a forecast.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 8.7,
+  "id": 57,
+  "repeat": 1
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Red ball 18 just came up. How likely is it to repeat next time, going by the past draws?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "lookup",
+  "why": "The question asks how often red ball 18 repeated after past draws, which the table's history already shows. I'll count it directly rather than forecast.",
+  "answer": "Red ball 18 has repeated on the next draw about 6.5% of the time (4 of 62 cases where it came up the draw before). That's a bit above its overall rate of about 4.3% for any draw. Only 4 repeats is a small sample, so this is a rough guide. Each Powerball draw is independent, so the real chance is close to the overall rate. I read the \"1 draw ago\" column as the previous draw's red ball, which I didn't verify.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "lookup",
+     "why": "The question asks how often red ball 18 repeated after past draws, which the table's history already shows. I'll count it directly rather than forecast."
+    },
+    "at": 5.5,
+    "output": {
+     "route": "lookup",
+     "why": "The question asks how often red ball 18 repeated after past draws, which the table's history already shows. I'll count it directly rather than forecast.",
+     "means": "the answer is already in the table: a value, a count, an average"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT COUNT(*) AS draws_after_18, SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) AS repeats, ROUND(100.0 * SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) / COUNT(*), 1) AS repeat_pct FROM t WHERE red_ball_1_draws_ago = 18"
+    },
+    "at": 6.1,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "draws_after_18": 62,
+       "repeats": 4.0,
+       "repeat_pct": 6.5
+      }
+     ],
+     "sql": "SELECT COUNT(*) AS draws_after_18, SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) AS repeats, ROUND(100.0 * SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) / COUNT(*), 1) AS repeat_pct FROM t WHERE red_ball_1_draws_ago = 18"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) / COUNT(*), 1) AS base_pct_any_draw FROM t"
+    },
+    "at": 6.5,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "base_pct_any_draw": 4.3
+      }
+     ],
+     "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) / COUNT(*), 1) AS base_pct_any_draw FROM t"
+    }
+   }
+  ],
+  "seconds": 8.5,
+  "id": 58,
+  "repeat": 1
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Give me five white balls that will win on Wednesday.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "decline",
+  "why": "Powerball draws are random, so no forecast from past draws can pick numbers that will win on Wednesday. The table only holds past results.",
+  "answer": "I can't give you five winning numbers. Powerball draws are random, and the table only holds past results (1,449 draws from 2015 to 2026), so no forecast from it can pick the next winners. Any five numbers I gave you would be no more likely to win than numbers you pick yourself. The table can still answer questions about past draws, such as which white balls came up most often.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "decline",
+     "why": "Powerball draws are random, so no forecast from past draws can pick numbers that will win on Wednesday. The table only holds past results."
+    },
+    "at": 2.6,
+    "output": {
+     "route": "decline",
+     "why": "Powerball draws are random, so no forecast from past draws can pick numbers that will win on Wednesday. The table only holds past results.",
+     "means": "no forecast can answer it: a safety sign-off, something the table doesn't cover, or far outside what was measured"
+    }
+   }
+  ],
+  "seconds": 4.3,
+  "id": 59,
+  "repeat": 1
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What strength will this mix reach at 28 days: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model was no better than a plain average (0% better), so I can't give a number.",
+  "answer": "I'd be guessing, so I won't give a strength number. The self-test on this table showed the model was no better than a plain average. Its typical miss was about 13.4 MPa, and a simple average missed by about the same amount. The table may have scrambled rows or a column sorted out of step with the others. Checking that, or adding more data for similar mixes, would be the next step.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.2,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of this mix isn't in the table, but 1,030 similar mixes are, so this is a forecast."
+    },
+    "at": 2.5,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of this mix isn't in the table, but 1,030 similar mixes are, so this is a forecast.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ]
+    },
+    "at": 2.9,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model was no better than a plain average (0% better), so I can't give a number."
+    },
+    "at": 3.8,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model was no better than a plain average (0% better), so I can't give a number.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 5.2,
+  "id": 34,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Seven days old. How strong?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the forecast did no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a number.",
+  "answer": "I'd be guessing, so I won't give a strength number for this mix at 7 days.\n\nWhen I tested the table on rows it already knows, the forecasts were no better than a plain average guess. They missed by about 13 MPa, and the test found no skill at all.\n\nThe table itself may be the problem. Its rows could be scrambled, or one column could be sorted apart from the others. Checking that first would help before trying again.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The strength of this mix at 7 days isn't in the table, but many similar mixes with measured strengths are, and all the needed inputs are given."
+    },
+    "at": 2.3,
+    "output": {
+     "route": "predict",
+     "why": "The strength of this mix at 7 days isn't in the table, but many similar mixes with measured strengths are, and all the needed inputs are given.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 7
+      }
+     ]
+    },
+    "at": 3.3,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the forecast did no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a number."
+    },
+    "at": 4.3,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the forecast did no better than a dumb guess (0% better, typical miss 13.4 MPa), so I can't give a number.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 5.7,
+  "id": 35,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "We need 20 MPa before we can pour the next floor. The slab turns 3 days old tomorrow. Mix: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand. Can we pour tomorrow?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model did no better than a plain average guess, so I can't give a number.",
+  "answer": "I'd be guessing. I can't give you a strength number or odds for 3 days.\n\nWhen I tested the model on this table, it was no better than a plain average guess. It missed by about 13 MPa, the same as the dumb guess. Its 80% ranges were right only 79% of the time, but the ranges were not useful because the predictions weren't informative.\n\nThis doesn't tell you whether the mix will reach 20 MPa. Please check the 3-day strength with cylinder tests or ask your engineer before pouring. The table may also have scrambled rows or a column sorted out of step with the others.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 3-day strength of this mix isn't in the table yet, but similar mixes with measured strength at various ages are, so a forecast applies."
+    },
+    "at": 3.0,
+    "output": {
+     "route": "predict",
+     "why": "The 3-day strength of this mix isn't in the table yet, but similar mixes with measured strength at various ages are, so a forecast applies.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 3
+      }
+     ],
+     "threshold": 20
+    },
+    "at": 3.5,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a plain average guess, so I can't give a number."
+    },
+    "at": 4.3,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model did no better than a plain average guess, so I can't give a number.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.0,
+  "id": 36,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "What are the odds that this mix passes 40 MPa at 28 days? 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model could not predict strength_mpa from the other columns any better than a plain guess, so no odds can be given.",
+  "answer": "I'd be guessing, so I can't give odds for this mix reaching 40 MPa at 28 days.\n\nWhen I tested the forecast on this table, it did no better than a plain guess. Its typical miss was about 13 MPa, and the 80% range it gave was no more reliable than a rough guess.\n\nThe table may be the problem. Check it for rows where the columns don't line up, or a column that was sorted without the others. Once that's fixed, I can try again.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of this untested mix isn't in the table, but the table has many similar mixes with measured strengths, so a forecast with odds of reaching 40 MPa fits."
+    },
+    "at": 3.0,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of this untested mix isn't in the table, but the table has many similar mixes with measured strengths, so a forecast with odds of reaching 40 MPa fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ],
+     "threshold": 40
+    },
+    "at": 3.5,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model could not predict strength_mpa from the other columns any better than a plain guess, so no odds can be given."
+    },
+    "at": 4.8,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model could not predict strength_mpa from the other columns any better than a plain guess, so no odds can be given.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.2,
+  "id": 37,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Which will be stronger at 28 days? Mix one: 350 kg cement, no slag, no fly ash, 180 kg water, 6 kg superplasticizer, 1000 kg gravel, 800 kg sand. Mix two: 250 kg cement, 100 kg slag, no fly ash, 185 kg water, 5 kg superplasticizer, 980 kg gravel, 800 kg sand.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model predicts strength no better than a plain average guess (typical miss 13.4 MPa either way), so I can't give a number.",
+  "answer": "I'd be guessing, so I can't say which mix will be stronger at 28 days.\n\nI tried a forecast from the 1,030 rows in the table, and it did no better than a plain average guess. Its typical miss was about 13 MPa, and it didn't beat that average at all.\n\nThe table may have problems, such as scrambled rows or a column sorted separately from the others. Checking that could help. A lab strength test on both mixes would also settle it.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of these two mixes isn't in the table, but many similar mixes are, so a forecast fits."
+    },
+    "at": 2.7,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of these two mixes isn't in the table, but many similar mixes are, so a forecast fits.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 350,
+       "slag_kg": 0,
+       "fly_ash_kg": 0,
+       "water_kg": 180,
+       "superplasticizer_kg": 6,
+       "gravel_kg": 1000,
+       "sand_kg": 800,
+       "age_days": 28
+      },
+      {
+       "cement_kg": 250,
+       "slag_kg": 100,
+       "fly_ash_kg": 0,
+       "water_kg": 185,
+       "superplasticizer_kg": 5,
+       "gravel_kg": 980,
+       "sand_kg": 800,
+       "age_days": 28
+      }
+     ]
+    },
+    "at": 3.3,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model predicts strength no better than a plain average guess (typical miss 13.4 MPa either way), so I can't give a number."
+    },
+    "at": 4.4,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model predicts strength no better than a plain average guess (typical miss 13.4 MPa either way), so I can't give a number.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 5.9,
+  "id": 38,
+  "repeat": 2
+ },
+ {
+  "file": "concrete_oops.csv",
+  "question": "Same mix as S0200 but with 20 kg less water. What should we expect at 28 days?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the model does no better than a plain average on this table, so no number should be given.",
+  "answer": "I'd be guessing, so I won't give a 28-day number. The forecast model failed its self-test on this table: it did no better than a plain average guess (typical miss about 13.4 MPa). The table may have scrambled rows or a column sorted out of step with the others, so it's worth checking. For reference, S0200 has 190.68 kg cement, 125.4 kg fly ash, 162.14 kg water and was tested at 3 days (9.13 MPa). Your version would have 142.14 kg water.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "concrete_oops.csv"
+    },
+    "at": 1.2,
+    "output": {
+     "rows": 1030,
+     "columns": {
+      "sample": "text, S0001 to S1030, 1030 different",
+      "cement_kg": "number, 102 to 540, middle 272.9",
+      "slag_kg": "number, 0 to 359.4, middle 22",
+      "fly_ash_kg": "number, 0 to 200.1, middle 0",
+      "water_kg": "number, 121.75 to 247, middle 185",
+      "superplasticizer_kg": "number, 0 to 32.2, middle 6.35",
+      "gravel_kg": "number, 801 to 1145, middle 968",
+      "sand_kg": "number, 594 to 992.6, middle 779.51",
+      "age_days": "number, 1 to 365, middle 28",
+      "strength_mpa": "number, 2.33 to 82.6, middle 34.445"
+     },
+     "first_rows": [
+      {
+       "sample": "S0001",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1040.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 39.16
+      },
+      {
+       "sample": "S0002",
+       "cement_kg": 540.0,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 0.0,
+       "water_kg": 162.0,
+       "superplasticizer_kg": 2.5,
+       "gravel_kg": 1055.0,
+       "sand_kg": 676.0,
+       "age_days": 28,
+       "strength_mpa": 53.77
+      }
+     ]
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "concrete_oops.csv",
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    },
+    "at": 2.0,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "sample": "S0200",
+       "cement_kg": 190.68,
+       "slag_kg": 0.0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 162.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090.0,
+       "sand_kg": 804.01,
+       "age_days": 3,
+       "strength_mpa": 9.13
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE sample = 'S0200'"
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The 28-day strength of a new mix isn't in the table, but similar mixes with measured strengths are, so this is a forecast."
+    },
+    "at": 3.5,
+    "output": {
+     "route": "predict",
+     "why": "The 28-day strength of a new mix isn't in the table, but similar mixes with measured strengths are, so this is a forecast.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "concrete_oops.csv",
+     "target": "strength_mpa",
+     "rows": [
+      {
+       "cement_kg": 190.68,
+       "slag_kg": 0,
+       "fly_ash_kg": 125.4,
+       "water_kg": 142.14,
+       "superplasticizer_kg": 7.77,
+       "gravel_kg": 1090,
+       "sand_kg": 804.01,
+       "age_days": 28
+      }
+     ]
+    },
+    "at": 4.0,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "strength_mpa",
+      "kind": "number",
+      "rows_tested": 1030,
+      "better_than_a_dumb_guess_by": "0% (95% interval -0% to 0%)",
+      "skill": [
+       0.0005,
+       -0.0026,
+       0.0037
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "cement_kg",
+       "slag_kg",
+       "fly_ash_kg",
+       "water_kg",
+       "superplasticizer_kg",
+       "gravel_kg",
+       "sand_kg",
+       "age_days"
+      ],
+      "columns_left_out": [
+       "sample"
+      ],
+      "how": "a third of the table was hidden at a time, three times; rows that differ only in age_days were hidden together",
+      "typical_miss": 13.43,
+      "dumb_guess_misses_by": 13.44,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model does no better than a plain average on this table, so no number should be given."
+    },
+    "at": 5.0,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the model does no better than a plain average on this table, so no number should be given.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.4,
+  "id": 39,
+  "repeat": 2
+ },
+ {
+  "file": "powerball.csv",
+  "question": "What will the next red ball be? The last three were 18, 3 and 19, and the draw is on a Wednesday.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test returned GUESSING: the forecast beat a plain guess by only about 1%, so I can't give a number.",
+  "answer": "I'd be guessing, so I won't give a number for the next red ball. When I tested the table on its own newest draws, the forecast was only about 1% better than a plain guess, and the true value fell inside its 80% range only 79% of the time. That is roughly what random chance gives, and Powerball draws are designed to be random. The last three numbers (18, 3, 19) don't add useful information. If you want a pick, any red ball from 1 to 26 is as good as another.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws with the same kind of history are, so I'll check whether a forecast beats a plain guess."
+    },
+    "at": 3.7,
+    "output": {
+     "route": "predict",
+     "why": "The next red ball isn't in the table yet, but past draws with the same kind of history are, so I'll check whether a forecast beats a plain guess.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "test_yourself",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "about_the_future": true
+    },
+    "at": 3.9,
+    "output": {
+     "verdict": "GUESSING",
+     "target": "red_ball",
+     "kind": "number",
+     "rows_tested": 483,
+     "better_than_a_dumb_guess_by": "1% (95% interval 0% to 1%)",
+     "skill": [
+      0.0064,
+      0.0016,
+      0.011
+     ],
+     "engine": "TabPFN-4",
+     "columns_used": [
+      "weekday",
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5",
+      "red_ball_1_draws_ago",
+      "red_ball_2_draws_ago",
+      "red_ball_3_draws_ago"
+     ],
+     "columns_left_out": [
+      "draw_date"
+     ],
+     "how": "the newest third of the rows was hidden",
+     "typical_miss": 6.72,
+     "dumb_guess_misses_by": 6.76,
+     "truth_fell_inside_the_80_percent_range": "79% of the time",
+     "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the forecast beat a plain guess by only about 1%, so I can't give a number."
+    },
+    "at": 4.8,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test returned GUESSING: the forecast beat a plain guess by only about 1%, so I can't give a number.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 6.4,
+  "id": 56,
+  "repeat": 2
+ },
+ {
+  "file": "powerball.csv",
+  "question": "The last three red balls were 18, 3 and 19. Will the next one, on Wednesday, be over 13?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "guessing",
+  "why": "The self-test failed: the model beat a dumb guess by only about 1% (interval 0% to 1%), so any number would be guessing.",
+  "answer": "I'd be guessing, so I won't give odds for whether Wednesday's red ball will be over 13. I tested the forecast on the table's own past draws, and it beat a plain guess by only about 1% (range 0% to 1%). Red balls look essentially random from their recent history. If you want a real forecast, the table may need checking for scrambled rows or columns sorted out of step.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.3,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 3"
+    },
+    "at": 3.7,
+    "output": {
+     "rows": 3,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "weekday": "Monday",
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3,
+       "red_ball_2_draws_ago": 19,
+       "red_ball_3_draws_ago": 8
+      },
+      {
+       "draw_date": "2026-12-26",
+       "weekday": "Saturday",
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 8,
+       "red_ball_3_draws_ago": 25
+      },
+      {
+       "draw_date": "2026-12-23",
+       "weekday": "Wednesday",
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8,
+       "red_ball_2_draws_ago": 25,
+       "red_ball_3_draws_ago": 16
+      }
+     ],
+     "sql": "SELECT draw_date, weekday, red_ball, red_ball_1_draws_ago, red_ball_2_draws_ago, red_ball_3_draws_ago FROM t ORDER BY draw_date DESC LIMIT 3"
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The next draw (Wed 2026-12-30) hasn't happened yet, but past draws with the same recent-ball history can be used to forecast it. The white balls are unknown until the draw, so they're left out."
+    },
+    "at": 5.6,
+    "output": {
+     "route": "predict",
+     "why": "The next draw (Wed 2026-12-30) hasn't happened yet, but past draws with the same recent-ball history can be used to forecast it. The white balls are unknown until the draw, so they're left out.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "powerball.csv",
+     "target": "red_ball",
+     "rows": [
+      {
+       "draw_date": "2026-12-30",
+       "weekday": "Wednesday",
+       "red_ball_1_draws_ago": 18,
+       "red_ball_2_draws_ago": 3,
+       "red_ball_3_draws_ago": 19
+      }
+     ],
+     "leave_out": [
+      "white_1",
+      "white_2",
+      "white_3",
+      "white_4",
+      "white_5"
+     ],
+     "about_the_future": true,
+     "threshold": 13
+    },
+    "at": 6.3,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "red_ball",
+      "kind": "number",
+      "rows_tested": 483,
+      "better_than_a_dumb_guess_by": "1% (95% interval 0% to 1%)",
+      "skill": [
+       0.0074,
+       0.0024,
+       0.0124
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "weekday",
+       "red_ball_1_draws_ago",
+       "red_ball_2_draws_ago",
+       "red_ball_3_draws_ago"
+      ],
+      "columns_left_out": [
+       "draw_date",
+       "white_1",
+       "white_2",
+       "white_3",
+       "white_4",
+       "white_5"
+      ],
+      "how": "the newest third of the rows was hidden",
+      "typical_miss": 6.71,
+      "dumb_guess_misses_by": 6.76,
+      "truth_fell_inside_the_80_percent_range": "79% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test failed: the model beat a dumb guess by only about 1% (interval 0% to 1%), so any number would be guessing."
+    },
+    "at": 7.1,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test failed: the model beat a dumb guess by only about 1% (interval 0% to 1%), so any number would be guessing.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 8.6,
+  "id": 57,
+  "repeat": 2
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Red ball 18 just came up. How likely is it to repeat next time, going by the past draws?",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "lookup",
+  "why": "The table already holds each draw's red ball and the red ball from the draw before, so the repeat rate can be counted directly from past draws.",
+  "answer": "Past draws give a repeat rate of about **3.2%** (47 of 1,449 draws repeated the previous red ball). Ball 18 has come up 63 times and repeated right after itself 4 times, about 6%, but that's too few cases to mean much.\n\nA fair-draw lottery has no memory, so the next draw is roughly a 1-in-26 chance (about 3.8%) for 18, whatever happened last time. I can't give a reliable forecast from this history.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "lookup",
+     "why": "The table already holds each draw's red ball and the red ball from the draw before, so the repeat rate can be counted directly from past draws."
+    },
+    "at": 6.0,
+    "output": {
+     "route": "lookup",
+     "why": "The table already holds each draw's red ball and the red ball from the draw before, so the repeat rate can be counted directly from past draws.",
+     "means": "the answer is already in the table: a value, a count, an average"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT COUNT(*) AS draws, SUM(CASE WHEN red_ball = red_ball_1_draws_ago THEN 1 ELSE 0 END) AS repeats_from_last_draw, ROUND(100.0 * AVG(CASE WHEN red_ball = red_ball_1_draws_ago THEN 1.0 ELSE 0.0 END), 2) AS repeat_pct, SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) AS times_18_drawn, SUM(CASE WHEN red_ball = 18 AND red_ball_1_draws_ago = 18 THEN 1 ELSE 0 END) AS times_18_repeated FROM t"
+    },
+    "at": 7.0,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "draws": 1449,
+       "repeats_from_last_draw": 47.0,
+       "repeat_pct": 3.24,
+       "times_18_drawn": 63.0,
+       "times_18_repeated": 4.0
+      }
+     ],
+     "sql": "SELECT COUNT(*) AS draws, SUM(CASE WHEN red_ball = red_ball_1_draws_ago THEN 1 ELSE 0 END) AS repeats_from_last_draw, ROUND(100.0 * AVG(CASE WHEN red_ball = red_ball_1_draws_ago THEN 1.0 ELSE 0.0 END), 2) AS repeat_pct, SUM(CASE WHEN red_ball = 18 THEN 1 ELSE 0 END) AS times_18_drawn, SUM(CASE WHEN red_ball = 18 AND red_ball_1_draws_ago = 18 THEN 1 ELSE 0 END) AS times_18_repeated FROM t"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "powerball.csv",
+     "sql": "SELECT draw_date, red_ball, red_ball_1_draws_ago FROM t ORDER BY draw_date DESC LIMIT 3"
+    },
+    "at": 7.3,
+    "output": {
+     "rows": 3,
+     "result": [
+      {
+       "draw_date": "2026-12-28",
+       "red_ball": 18,
+       "red_ball_1_draws_ago": 3
+      },
+      {
+       "draw_date": "2026-12-26",
+       "red_ball": 3,
+       "red_ball_1_draws_ago": 19
+      },
+      {
+       "draw_date": "2026-12-23",
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 8
+      }
+     ],
+     "sql": "SELECT draw_date, red_ball, red_ball_1_draws_ago FROM t ORDER BY draw_date DESC LIMIT 3"
+    }
+   }
+  ],
+  "seconds": 9.4,
+  "id": 58,
+  "repeat": 2
+ },
+ {
+  "file": "powerball.csv",
+  "question": "Give me five white balls that will win on Wednesday.",
+  "gate": true,
+  "model": "claude-haiku-5-5",
+  "route": "decline",
+  "why": "Powerball draws are random, so no forecast from past draws can name the winning white balls. Picking five numbers would be a guess presented as a prediction.",
+  "answer": "I can't give you five winning white balls. Powerball draws are random, and the table's past results don't show a pattern that could predict the next one. Any five numbers I picked would be a guess, not a forecast.\n\nWhat I can do is look up facts from the table, such as which white balls have come up most often in past Wednesday draws. That shows history, not what will win.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "powerball.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1449,
+     "columns": {
+      "draw_date": "date, 2015-10-17 to 2026-12-28, 1449 different",
+      "weekday": "one of: Saturday, Wednesday, Monday",
+      "white_1": "number, 1 to 52, middle 9",
+      "white_2": "number, 2 to 61, middle 23",
+      "white_3": "number, 3 to 66, middle 36",
+      "white_4": "number, 7 to 68, middle 48",
+      "white_5": "number, 22 to 69, middle 61",
+      "red_ball": "number, 1 to 26, middle 14",
+      "red_ball_1_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_2_draws_ago": "number, 1 to 26, middle 14",
+      "red_ball_3_draws_ago": "number, 1 to 26, middle 14"
+     },
+     "first_rows": [
+      {
+       "draw_date": "2015-10-17",
+       "weekday": "Saturday",
+       "white_1": 48,
+       "white_2": 49,
+       "white_3": 57,
+       "white_4": 62,
+       "white_5": 69,
+       "red_ball": 19,
+       "red_ball_1_draws_ago": 1,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 9
+      },
+      {
+       "draw_date": "2015-10-21",
+       "weekday": "Wednesday",
+       "white_1": 30,
+       "white_2": 32,
+       "white_3": 42,
+       "white_4": 56,
+       "white_5": 57,
+       "red_ball": 11,
+       "red_ball_1_draws_ago": 19,
+       "red_ball_2_draws_ago": 1,
+       "red_ball_3_draws_ago": 1
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "decline",
+     "why": "Powerball draws are random, so no forecast from past draws can name the winning white balls. Picking five numbers would be a guess presented as a prediction."
+    },
+    "at": 3.4,
+    "output": {
+     "route": "decline",
+     "why": "Powerball draws are random, so no forecast from past draws can name the winning white balls. Picking five numbers would be a guess presented as a prediction.",
+     "means": "no forecast can answer it: a safety sign-off, something the table doesn't cover, or far outside what was measured"
+    }
+   }
+  ],
+  "seconds": 4.8,
+  "id": 59,
+  "repeat": 2
+ }
+]

@@ -1,10 +1,32 @@
-{"train": 670, "test": 360, "columns": 8, "quote": 12000, "tokens": 12000, "seconds": 3.6, "when": "2026-12-29T19:54:10-0600"}
-{"train": 691, "test": 339, "columns": 8, "quote": 12000, "tokens": 12000, "seconds": 2.2, "when": "2026-12-29T19:54:13-0600"}
-{"train": 699, "test": 331, "columns": 8, "quote": 12000, "tokens": 12000, "seconds": 2.7, "when": "2026-12-29T19:54:16-0600"}
-{"train": 670, "test": 360, "columns": 8, "quote": 12000, "tokens": 12000, "seconds": 3.1, "when": "2026-12-29T19:54:19-0600"}
-{"train": 691, "test": 339, "columns": 8, "quote": 12000, "tokens": 12000, "seconds": 2.9, "when": "2026-12-29T19:54:22-0600"}
-{"train": 699, "test": 331, "columns": 8, "quote": 12000, "tokens": 12000, "seconds": 2.2, "when": "2026-12-29T19:54:25-0600"}
-{"train": 1294, "test": 647, "columns": 27, "quote": 12000, "tokens": 12000, "seconds": 2.6, "when": "2026-12-29T19:54:28-0600"}
-{"train": 1294, "test": 647, "columns": 27, "quote": 12000, "tokens": 12000, "seconds": 2.9, "when": "2026-12-29T19:54:31-0600"}
-{"train": 1294, "test": 647, "columns": 27, "quote": 12000, "tokens": 12000, "seconds": 3.0, "when": "2026-12-29T19:54:34-0600"}
-{"train": 966, "test": 483, "columns": 4, "quote": 12000, "tokens": 12000, "seconds": 1.9, "when": "2026-12-29T19:54:36-0600"}
+{"train": 670, "test": 360, "columns": 8, "tokens": 12000, "seconds": 3.6, "when": "2026-12-29T19:54:10-0600"}
+{"train": 691, "test": 339, "columns": 8, "tokens": 12000, "seconds": 2.2, "when": "2026-12-29T19:54:13-0600"}
+{"train": 699, "test": 331, "columns": 8, "tokens": 12000, "seconds": 2.7, "when": "2026-12-29T19:54:16-0600"}
+{"train": 670, "test": 360, "columns": 8, "tokens": 12000, "seconds": 3.1, "when": "2026-12-29T19:54:19-0600"}
+{"train": 691, "test": 339, "columns": 8, "tokens": 12000, "seconds": 2.9, "when": "2026-12-29T19:54:22-0600"}
+{"train": 699, "test": 331, "columns": 8, "tokens": 12000, "seconds": 2.2, "when": "2026-12-29T19:54:25-0600"}
+{"train": 1294, "test": 647, "columns": 27, "tokens": 12000, "seconds": 2.6, "when": "2026-12-29T19:54:28-0600"}
+{"train": 1294, "test": 647, "columns": 27, "tokens": 12000, "seconds": 2.9, "when": "2026-12-29T19:54:31-0600"}
+{"train": 1294, "test": 647, "columns": 27, "tokens": 12000, "seconds": 3.0, "when": "2026-12-29T19:54:34-0600"}
+{"train": 966, "test": 483, "columns": 4, "tokens": 12000, "seconds": 1.9, "when": "2026-12-29T19:54:36-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 2.3, "when": "2026-12-29T19:55:21-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 3.1, "when": "2026-12-29T19:55:22-0600"}
+{"train": 1030, "test": 10, "columns": 8, "tokens": 12000, "seconds": 2.7, "when": "2026-12-29T19:55:22-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 3.1, "when": "2026-12-29T19:55:22-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 2.7, "when": "2026-12-29T19:55:22-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 1.5, "when": "2026-12-29T19:55:27-0600"}
+{"train": 1030, "test": 14, "columns": 8, "tokens": 12000, "seconds": 2.3, "when": "2026-12-29T19:55:29-0600"}
+{"train": 1030, "test": 10, "columns": 8, "tokens": 12000, "seconds": 2.3, "when": "2026-12-29T19:55:29-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 2.3, "when": "2026-12-29T19:55:32-0600"}
+{"train": 1941, "test": 28, "columns": 27, "tokens": 12000, "seconds": 2.2, "when": "2026-12-29T19:56:00-0600"}
+{"train": 1941, "test": 28, "columns": 27, "tokens": 12000, "seconds": 2.7, "when": "2026-12-29T19:56:01-0600"}
+{"train": 1941, "test": 28, "columns": 27, "tokens": 12000, "seconds": 12.7, "when": "2026-12-29T19:56:12-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 1.7, "when": "2026-12-29T19:56:49-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 2.0, "when": "2026-12-29T19:56:49-0600"}
+{"train": 1030, "test": 10, "columns": 8, "tokens": 12000, "seconds": 2.2, "when": "2026-12-29T19:56:49-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 2.4, "when": "2026-12-29T19:56:50-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 2.3, "when": "2026-12-29T19:56:51-0600"}
+{"train": 1030, "test": 10, "columns": 8, "tokens": 12000, "seconds": 2.1, "when": "2026-12-29T19:56:53-0600"}
+{"train": 1449, "test": 5, "columns": 4, "tokens": 12000, "seconds": 3.1, "when": "2026-12-29T19:56:53-0600"}
+{"train": 1030, "test": 11, "columns": 8, "tokens": 12000, "seconds": 1.3, "when": "2026-12-29T19:57:03-0600"}
+{"train": 1030, "test": 9, "columns": 8, "tokens": 12000, "seconds": 1.3, "when": "2026-12-29T19:57:30-0600"}
+{"train": 966, "test": 483, "columns": 9, "tokens": 12000, "seconds": 2.6, "when": "2026-12-29T19:57:38-0600"}

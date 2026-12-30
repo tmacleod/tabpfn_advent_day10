@@ -23,3 +23,8 @@
 **The comparison.** The same language model with the same tools and no gate, on the same questions about the two tables that should fail. How often does it hand over a number as if it meant something?
 
 **Known before these rules.** A free tree model explains 0.89 of the variance on unseen concrete mixes. No TabPFN-4 model has been run on any of these tables.
+
+## Addendum: a broken table that common sense can't catch. Declared before it was run
+The 60 questions and the comparison were done. Without the gate, the stronger model (Claude Sonnet 5.6) usually noticed the broken concrete sheet by itself, because everyone knows concrete hardens with age. Most tables don't come with that kind of common sense. So `steel_oops.csv` is the steel table with the fault column sorted without the others, and questions 61-63 repeat 45-47 on it. Three repeats, with and without the gate, for both language models. We count how often the agent ends with a forecast.
+
+**Our bet:** the gate stops all of them; without it, Sonnet gives a forecast more often than it did on concrete (4 of 18 there).
