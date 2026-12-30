@@ -7,3 +7,5 @@ BRIEF.md
 *.log
 video/build/
 .cache/
+song/
+HANDOFF.md
