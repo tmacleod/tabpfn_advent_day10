@@ -14,7 +14,7 @@ The broken sheet is the good one after a common accident: **someone sorted one c
 
 **[▶ Watch the video (90 seconds, captioned)](https://tmacleod.github.io/tabpfn_advent_day10/film.mp4)**
 
-**[▶ Try it in your browser](https://tmacleod.github.io/tabpfn_advent_day10/)** (saved answers, no key needed). The picture and the page use Claude Haiku 5.5 throughout; only the self-test changes.
+**[▶ Try it in your browser](https://tmacleod.github.io/tabpfn_advent_day10/)** (saved answers, no key needed). The picture and the page use Claude Haiku 5.5 throughout.
 
 ## Does the self-test matter?
 
