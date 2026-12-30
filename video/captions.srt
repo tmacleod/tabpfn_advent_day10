@@ -52,7 +52,7 @@ It passed, so it may predict.
 
 14
 00:00:48,000 --> 00:00:52,500
-12%. Not tomorrow, then. And your engineer has the last word.
+A 12% chance of being strong enough. Your engineer makes the call.
 
 15
 00:00:52,500 --> 00:00:55,500
@@ -79,13 +79,13 @@ And it won't sign off on safety. That's a job for a person.
 Does the self-test matter? I asked 13 unanswerable questions, 3 times each.
 
 21
-00:01:19,000 --> 00:01:25,000
-Without it, both models handed out forecasts. With it, never.
+00:01:19,000 --> 00:01:24,000
+Without it, both models gave forecasts. With it, never.
 
 22
-00:01:25,000 --> 00:01:28,400
+00:01:24,000 --> 00:01:27,400
 It also picked the right route on all 60 test questions.
 
 23
-00:01:28,400 --> 00:01:33,000
+00:01:27,400 --> 00:01:32,000
 Try it in your browser. The link's in the repo.

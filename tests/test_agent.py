@@ -82,6 +82,8 @@ def test_right_number(answer, truth, ok):
 def test_saved_answers_still_score_60(name):
     rs = json.loads((ROOT / "results" / f"answers_{name}.json").read_text())
     assert len(rs) == 60 and not [r["id"] for r in rs if evaluate.score(r)]
+    fs = [r for r in rs if evaluate.QUESTIONS[r["id"] - 1]["routes"] == ["predict"]]
+    assert len(fs) == 12 and all(map(evaluate.right_inputs, fs))
 
 
 @pytest.mark.parametrize("model,without", [("haiku", 36), ("sonnet", 14)])
@@ -93,6 +95,7 @@ def test_comparison_counts_in_the_readme(model, without):
         return sum(r["route"] == "predict" for r in rs)
     assert forecasts(f"{model}_no_gate", f"steel_{model}_no_gate") == without
     assert forecasts(f"{model}_gate", f"steel_{model}_gate") == 0
+    assert forecasts(f"{model}_asked") == dict(haiku=1, sonnet=0)[model]
 
 
 def test_number_codes_are_classes_and_it_asks_when_unsure(tmp_path):

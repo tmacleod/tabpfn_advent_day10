@@ -51,8 +51,8 @@ footer { margin-top: 44px; color: var(--soft); font-size: 15px } a { color: var(
 <body>
 <main>
 <h1>Can we pour tomorrow?</h1>
-<p class="lead">Ask an agent about a spreadsheet and it will nearly always give you a number. <b>This one checks itself first.</b> It hides part of the sheet, predicts it with TabPFN-4, and compares that with a dumb guess. If it can't beat the guess, it tells you so.</p>
-<p><a href="film.mp4">Watch the 93-second video</a></p>
+<p class="lead">Ask an agent about a spreadsheet and it will often give you a number, even when the sheet is broken. <b>This one checks itself first.</b> It hides part of the sheet, predicts it with TabPFN-4, and compares that with a dumb guess. If it can't beat the guess, it tells you so.</p>
+<p><a href="film.mp4">Watch the 90-second video</a></p>
 <div class="tabs" id="tabs" role="group" aria-label="Pick a table"></div>
 <div class="grid">
   <section>
@@ -67,6 +67,7 @@ footer { margin-top: 44px; color: var(--soft); font-size: 15px } a { color: var(
 <table class="score"><tr><th></th><th>No self-test</th><th>With it</th></tr>
 <tr><td>Small model (Claude Haiku 5.5)</td><td class="big wrong">36 of 39</td><td class="big">0 of 39</td></tr>
 <tr><td>Stronger model (Claude Sonnet 5.6)</td><td class="big wrong">14 of 39</td><td class="big">0 of 39</td></tr></table>
+<p class="note" style="margin-top:14px">"No self-test" removes the test and the "I'd be guessing" option. Just asking the agent to test itself first nearly always worked too; putting it in code guarantees it.</p>
 <footer><p id="mode">These are saved answers from real runs with Claude Haiku 5.5, so you need no key. To ask your own questions, or use your own file, <a href="https://github.com/tmacleod/tabpfn_advent_day10">run it yourself</a>.</p><p>An entry for Prior Labs' Advent of TabPFN-4, Door 10. Forecasts aren't approvals: ask your engineer before anyone stands on it. Data: UCI (CC BY 4.0) and data.ny.gov.</p></footer>
 </main>
 <script src="data.js"></script>
