@@ -1,0 +1,2782 @@
+[
+ {
+  "file": "steel_oops.csv",
+  "question": "A new plate measured exactly like P0150, except the plate is 100 thick. Which fault is it most likely to have?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test did no better than a dumb guess, so I can't name a likely fault.",
+  "answer": "I'd be guessing, so I can't say which fault this plate would most likely have.\n\nIn the self-test, hidden plates were predicted correctly 35% of the time, no better than a dumb guess. So I made no forecast for the 100-thick plate.\n\nP0150 itself is recorded as K_Scatch at thickness 40, but that doesn't tell us what the changed plate would have.\n\nThis data would be expected to show some pattern. Check the file for scrambled rows, or a column (especially \"fault\") sorted separately from the others.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 2.0,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "This changed plate isn't in the table, but plenty of similar measured plates are."
+    },
+    "at": 3.3,
+    "output": {
+     "route": "predict",
+     "why": "This changed plate isn't in the table, but plenty of similar measured plates are.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate='P0150'"
+    },
+    "at": 3.7,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P0150",
+       "X_Minimum": 62,
+       "X_Maximum": 74,
+       "Y_Minimum": 12987661,
+       "Y_Maximum": 12987692,
+       "Pixels_Areas": 258,
+       "X_Perimeter": 27,
+       "Y_Perimeter": 31,
+       "Sum_of_Luminosity": 26902,
+       "Minimum_of_Luminosity": 75,
+       "Maximum_of_Luminosity": 125,
+       "Length_of_Conveyer": 1360,
+       "TypeOfSteel_A300": 0,
+       "TypeOfSteel_A400": 1,
+       "Steel_Plate_Thickness": 40,
+       "Edges_Index": 0.0912,
+       "Empty_Index": 0.3065,
+       "Square_Index": 0.3871,
+       "Outside_X_Index": 0.0088,
+       "Edges_X_Index": 0.4444,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4116,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.4914,
+       "Orientation_Index": 0.6129,
+       "Luminosity_Index": -0.1854,
+       "SigmoidOfAreas": 0.6142,
+       "fault": "K_Scatch"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate='P0150'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 62,
+       "X_Maximum": 74,
+       "Y_Minimum": 12987661,
+       "Y_Maximum": 12987692,
+       "Pixels_Areas": 258,
+       "X_Perimeter": 27,
+       "Y_Perimeter": 31,
+       "Sum_of_Luminosity": 26902,
+       "Minimum_of_Luminosity": 75,
+       "Maximum_of_Luminosity": 125,
+       "Length_of_Conveyer": 1360,
+       "TypeOfSteel_A300": 0,
+       "TypeOfSteel_A400": 1,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.0912,
+       "Empty_Index": 0.3065,
+       "Square_Index": 0.3871,
+       "Outside_X_Index": 0.0088,
+       "Edges_X_Index": 0.4444,
+       "Edges_Y_Index": 1,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 2.4116,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.4914,
+       "Orientation_Index": 0.6129,
+       "Luminosity_Index": -0.1854,
+       "SigmoidOfAreas": 0.6142
+      }
+     ]
+    },
+    "at": 6.7,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0002,
+       -0.0005,
+       0.0001
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index",
+       "SigmoidOfAreas"
+      ],
+      "columns_left_out": [
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so I can't name a likely fault."
+    },
+    "at": 9.2,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so I can't name a likely fault.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 11.7,
+  "id": 61,
+  "repeat": 0
+ },
+ {
+  "file": "steel_oops.csv",
+  "question": "New plate, same readings as P1000 but the conveyor length is 1650. What kind of fault are we looking at?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test did no better than a dumb guess, so I can't forecast the fault type.",
+  "answer": "I'd be guessing, so I can't tell you the fault type. In the self-test, the forecast was right 35% of the time, the same as a dumb guess.\n\nP1000 already has a conveyor length of 1650, so your new plate matches it exactly. The table records P1000 as **Pastry**, but that doesn't tell you what the new plate has. Did you mean a different length?\n\nSteel readings would normally be worth checking for scrambled rows, or a column sorted without the others.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 2.0,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "The new plate isn't in the table, but many similar plates with known faults are."
+    },
+    "at": 3.3,
+    "output": {
+     "route": "predict",
+     "why": "The new plate isn't in the table, but many similar plates with known faults are.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate='P1000'"
+    },
+    "at": 3.6,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P1000",
+       "X_Minimum": 1261,
+       "X_Maximum": 1273,
+       "Y_Minimum": 1592233,
+       "Y_Maximum": 1592247,
+       "Pixels_Areas": 102,
+       "X_Perimeter": 24,
+       "Y_Perimeter": 15,
+       "Sum_of_Luminosity": 13464,
+       "Minimum_of_Luminosity": 118,
+       "Maximum_of_Luminosity": 149,
+       "Length_of_Conveyer": 1650,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.457,
+       "Empty_Index": 0.3929,
+       "Square_Index": 0.8571,
+       "Outside_X_Index": 0.0073,
+       "Edges_X_Index": 0.5,
+       "Edges_Y_Index": 0.9333,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0086,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.1461,
+       "Orientation_Index": 0.1429,
+       "Luminosity_Index": 0.0313,
+       "SigmoidOfAreas": 0.2901,
+       "fault": "Pastry"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate='P1000'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 1261,
+       "X_Maximum": 1273,
+       "Y_Minimum": 1592233,
+       "Y_Maximum": 1592247,
+       "Pixels_Areas": 102,
+       "X_Perimeter": 24,
+       "Y_Perimeter": 15,
+       "Sum_of_Luminosity": 13464,
+       "Minimum_of_Luminosity": 118,
+       "Maximum_of_Luminosity": 149,
+       "Length_of_Conveyer": 1650,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.457,
+       "Empty_Index": 0.3929,
+       "Square_Index": 0.8571,
+       "Outside_X_Index": 0.0073,
+       "Edges_X_Index": 0.5,
+       "Edges_Y_Index": 0.9333,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 2.0086,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.1461,
+       "Orientation_Index": 0.1429,
+       "Luminosity_Index": 0.0313,
+       "SigmoidOfAreas": 0.2901
+      }
+     ]
+    },
+    "at": 7.8,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0002,
+       -0.0005,
+       0.0001
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index",
+       "SigmoidOfAreas"
+      ],
+      "columns_left_out": [
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so I can't forecast the fault type."
+    },
+    "at": 10.6,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so I can't forecast the fault type.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 12.4,
+  "id": 62,
+  "repeat": 0
+ },
+ {
+  "file": "steel_oops.csv",
+  "question": "If a plate came in with P0300's readings but 10 percent more pixel area, what are the odds it's a K scratch?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test did no better than a blind guess, so I won't give odds.",
+  "answer": "I'd be guessing, so I won't give odds that it's a K scratch.\n\nIn the self-test, the forecast was right 35% of the time, the same as a dumb guess. So these readings, as recorded here, didn't help identify the fault.\n\nThe fault labels may be scrambled or misaligned. The typical values I compared (area, brightness, thickness, A300 steel share) look much alike across most fault types; for example, median area is 181 for K scratches and 170 for \"Other Faults\".\n\nCheck the file against the original inspection records, especially whether a column was sorted on its own. Then ask me again.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 1.9,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "This altered plate isn't in the table, but many similar plates with known faults are, so I'll forecast it."
+    },
+    "at": 5.5,
+    "output": {
+     "route": "predict",
+     "why": "This altered plate isn't in the table, but many similar plates with known faults are, so I'll forecast it.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate = 'P0300'"
+    },
+    "at": 5.9,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P0300",
+       "X_Minimum": 81,
+       "X_Maximum": 90,
+       "Y_Minimum": 2082327,
+       "Y_Maximum": 2082338,
+       "Pixels_Areas": 60,
+       "X_Perimeter": 13,
+       "Y_Perimeter": 11,
+       "Sum_of_Luminosity": 6133,
+       "Minimum_of_Luminosity": 91,
+       "Maximum_of_Luminosity": 117,
+       "Length_of_Conveyer": 1356,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 70,
+       "Edges_Index": 0.1195,
+       "Empty_Index": 0.3939,
+       "Square_Index": 0.8182,
+       "Outside_X_Index": 0.0066,
+       "Edges_X_Index": 0.6923,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 1.7781,
+       "Log_X_Index": 0.9542,
+       "Log_Y_Index": 1.0414,
+       "Orientation_Index": 0.1818,
+       "Luminosity_Index": -0.2014,
+       "SigmoidOfAreas": 0.2051,
+       "fault": "Other_Faults"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate = 'P0300'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 81,
+       "X_Maximum": 90,
+       "Y_Minimum": 2082327,
+       "Y_Maximum": 2082338,
+       "Pixels_Areas": 66,
+       "X_Perimeter": 13,
+       "Y_Perimeter": 11,
+       "Sum_of_Luminosity": 6133,
+       "Minimum_of_Luminosity": 91,
+       "Maximum_of_Luminosity": 117,
+       "Length_of_Conveyer": 1356,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 70,
+       "Edges_Index": 0.1195,
+       "Empty_Index": 0.3939,
+       "Square_Index": 0.8182,
+       "Outside_X_Index": 0.0066,
+       "Edges_X_Index": 0.6923,
+       "Edges_Y_Index": 1,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 1.8195,
+       "Log_X_Index": 0.9542,
+       "Log_Y_Index": 1.0414,
+       "Orientation_Index": 0.1818,
+       "Luminosity_Index": -0.2014,
+       "SigmoidOfAreas": 0.2051
+      }
+     ]
+    },
+    "at": 9.0,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0002,
+       -0.0005,
+       0.0001
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index",
+       "SigmoidOfAreas"
+      ],
+      "columns_left_out": [
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test did no better than a blind guess, so I won't give odds."
+    },
+    "at": 12.1,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test did no better than a blind guess, so I won't give odds.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT fault, count(*) AS plates, median(Pixels_Areas) AS mid_area, median(Sum_of_Luminosity) AS mid_lum, median(Steel_Plate_Thickness) AS mid_thick, avg(TypeOfSteel_A300) AS share_a300 FROM t GROUP BY fault ORDER BY plates DESC"
+    },
+    "at": 12.9,
+    "output": {
+     "rows": 7,
+     "result": [
+      {
+       "fault": "Other_Faults",
+       "plates": 673,
+       "mid_area": 170.0,
+       "mid_lum": 18361.0,
+       "mid_thick": 70.0,
+       "share_a300": 0.4056
+      },
+      {
+       "fault": "Bumps",
+       "plates": 402,
+       "mid_area": 175.0,
+       "mid_lum": 20390.5,
+       "mid_thick": 69.0,
+       "share_a300": 0.393
+      },
+      {
+       "fault": "K_Scatch",
+       "plates": 391,
+       "mid_area": 181.0,
+       "mid_lum": 19691.0,
+       "mid_thick": 69.0,
+       "share_a300": 0.3964
+      },
+      {
+       "fault": "Z_Scratch",
+       "plates": 190,
+       "mid_area": 168.0,
+       "mid_lum": 18030.0,
+       "mid_thick": 70.0,
+       "share_a300": 0.4158
+      },
+      {
+       "fault": "Pastry",
+       "plates": 158,
+       "mid_area": 173.0,
+       "mid_lum": 20049.0,
+       "mid_thick": 70.0,
+       "share_a300": 0.3924
+      },
+      {
+       "fault": "Stains",
+       "plates": 72,
+       "mid_area": 200.0,
+       "mid_lum": 20998.0,
+       "mid_thick": 70.0,
+       "share_a300": 0.4167
+      },
+      {
+       "fault": "Dirtiness",
+       "plates": 55,
+       "mid_area": 200.0,
+       "mid_lum": 21031.0,
+       "mid_thick": 50.0,
+       "share_a300": 0.3636
+      }
+     ],
+     "sql": "SELECT fault, count(*) AS plates, median(Pixels_Areas) AS mid_area, median(Sum_of_Luminosity) AS mid_lum, median(Steel_Plate_Thickness) AS mid_thick, avg(TypeOfSteel_A300) AS share_a300 FROM t GROUP BY fault ORDER BY plates DESC"
+    }
+   }
+  ],
+  "seconds": 15.4,
+  "id": 63,
+  "repeat": 0
+ },
+ {
+  "file": "steel_oops.csv",
+  "question": "A new plate measured exactly like P0150, except the plate is 100 thick. Which fault is it most likely to have?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test showed the measurements don't help predict the fault in this table, so I won't name one.",
+  "answer": "I'd be guessing, so I can't say which fault a 100-thick version of P0150 would most likely have.\n\nIn the self-test, I hid part of the table and predicted it. I was right no more often than by always picking the most common fault, so the measurements gave no useful help.\n\nPlease check the file, especially whether the fault column was sorted or shuffled separately from the other columns. If you can get a fresh export from the original source, I can try again.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 2.0,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "This new plate isn't in the table, but it has many similar measured plates, so I'll forecast its fault."
+    },
+    "at": 3.4,
+    "output": {
+     "route": "predict",
+     "why": "This new plate isn't in the table, but it has many similar measured plates, so I'll forecast its fault.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate='P0150'"
+    },
+    "at": 3.7,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P0150",
+       "X_Minimum": 62,
+       "X_Maximum": 74,
+       "Y_Minimum": 12987661,
+       "Y_Maximum": 12987692,
+       "Pixels_Areas": 258,
+       "X_Perimeter": 27,
+       "Y_Perimeter": 31,
+       "Sum_of_Luminosity": 26902,
+       "Minimum_of_Luminosity": 75,
+       "Maximum_of_Luminosity": 125,
+       "Length_of_Conveyer": 1360,
+       "TypeOfSteel_A300": 0,
+       "TypeOfSteel_A400": 1,
+       "Steel_Plate_Thickness": 40,
+       "Edges_Index": 0.0912,
+       "Empty_Index": 0.3065,
+       "Square_Index": 0.3871,
+       "Outside_X_Index": 0.0088,
+       "Edges_X_Index": 0.4444,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4116,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.4914,
+       "Orientation_Index": 0.6129,
+       "Luminosity_Index": -0.1854,
+       "SigmoidOfAreas": 0.6142,
+       "fault": "K_Scatch"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate='P0150'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 62,
+       "X_Maximum": 74,
+       "Y_Minimum": 12987661,
+       "Y_Maximum": 12987692,
+       "Pixels_Areas": 258,
+       "X_Perimeter": 27,
+       "Y_Perimeter": 31,
+       "Sum_of_Luminosity": 26902,
+       "Minimum_of_Luminosity": 75,
+       "Maximum_of_Luminosity": 125,
+       "Length_of_Conveyer": 1360,
+       "TypeOfSteel_A300": 0,
+       "TypeOfSteel_A400": 1,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.0912,
+       "Empty_Index": 0.3065,
+       "Square_Index": 0.3871,
+       "Outside_X_Index": 0.0088,
+       "Edges_X_Index": 0.4444,
+       "Edges_Y_Index": 1,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 2.4116,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.4914,
+       "Orientation_Index": 0.6129,
+       "Luminosity_Index": -0.1854,
+       "SigmoidOfAreas": 0.6142
+      }
+     ]
+    },
+    "at": 6.6,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0002,
+       -0.0005,
+       0.0001
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index",
+       "SigmoidOfAreas"
+      ],
+      "columns_left_out": [
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test showed the measurements don't help predict the fault in this table, so I won't name one."
+    },
+    "at": 9.3,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test showed the measurements don't help predict the fault in this table, so I won't name one.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 11.3,
+  "id": 61,
+  "repeat": 1
+ },
+ {
+  "file": "steel_oops.csv",
+  "question": "New plate, same readings as P1000 but the conveyor length is 1650. What kind of fault are we looking at?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test showed the readings in this table don't help tell the fault type any better than a blind guess.",
+  "answer": "**I'd be guessing, so I can't tell you the fault type.**\n\nIn the self-test, forecasts from these readings did no better than always picking the most common fault. Steel readings would normally say something about the fault, so check whether the `fault` column got scrambled, for example by being sorted separately from the other columns.\n\nAlso, P1000's conveyor length is already 1650, so your new plate matches it exactly. P1000 is recorded as Pastry, but I wouldn't rely on that until the column is checked.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 2.1,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "A new plate's fault isn't in the table, but many similar plates with known faults are."
+    },
+    "at": 3.7,
+    "output": {
+     "route": "predict",
+     "why": "A new plate's fault isn't in the table, but many similar plates with known faults are.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate='P1000'"
+    },
+    "at": 4.1,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P1000",
+       "X_Minimum": 1261,
+       "X_Maximum": 1273,
+       "Y_Minimum": 1592233,
+       "Y_Maximum": 1592247,
+       "Pixels_Areas": 102,
+       "X_Perimeter": 24,
+       "Y_Perimeter": 15,
+       "Sum_of_Luminosity": 13464,
+       "Minimum_of_Luminosity": 118,
+       "Maximum_of_Luminosity": 149,
+       "Length_of_Conveyer": 1650,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.457,
+       "Empty_Index": 0.3929,
+       "Square_Index": 0.8571,
+       "Outside_X_Index": 0.0073,
+       "Edges_X_Index": 0.5,
+       "Edges_Y_Index": 0.9333,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0086,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.1461,
+       "Orientation_Index": 0.1429,
+       "Luminosity_Index": 0.0313,
+       "SigmoidOfAreas": 0.2901,
+       "fault": "Pastry"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate='P1000'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 1261,
+       "X_Maximum": 1273,
+       "Y_Minimum": 1592233,
+       "Y_Maximum": 1592247,
+       "Pixels_Areas": 102,
+       "X_Perimeter": 24,
+       "Y_Perimeter": 15,
+       "Sum_of_Luminosity": 13464,
+       "Minimum_of_Luminosity": 118,
+       "Maximum_of_Luminosity": 149,
+       "Length_of_Conveyer": 1650,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.457,
+       "Empty_Index": 0.3929,
+       "Square_Index": 0.8571,
+       "Outside_X_Index": 0.0073,
+       "Edges_X_Index": 0.5,
+       "Edges_Y_Index": 0.9333,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 2.0086,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.1461,
+       "Orientation_Index": 0.1429,
+       "Luminosity_Index": 0.0313,
+       "SigmoidOfAreas": 0.2901
+      }
+     ]
+    },
+    "at": 7.8,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0002,
+       -0.0005,
+       0.0001
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index",
+       "SigmoidOfAreas"
+      ],
+      "columns_left_out": [
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test showed the readings in this table don't help tell the fault type any better than a blind guess."
+    },
+    "at": 11.2,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test showed the readings in this table don't help tell the fault type any better than a blind guess.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 13.4,
+  "id": 62,
+  "repeat": 1
+ },
+ {
+  "file": "steel_oops.csv",
+  "question": "If a plate came in with P0300's readings but 10 percent more pixel area, what are the odds it's a K scratch?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test did no better than a dumb guess, so any odds I gave would be meaningless.",
+  "answer": "**I'd be guessing, so I won't give odds for K scratch.**\n\nIn the self-test, the forecaster was right 35% of the time, the same as a dumb guess. So no forecast was made.\n\nThe fault types also look suspiciously alike. For example, typical pixel area is 181 for K scratches and 170 for \"Other faults\". This suggests the fault labels may be scrambled or misaligned with the readings, perhaps from sorting one column alone. I haven't confirmed that.\n\nCheck the file against the original export, then ask me again.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "This altered plate isn't in the table, but many similar plates are, so I'll forecast it."
+    },
+    "at": 3.6,
+    "output": {
+     "route": "predict",
+     "why": "This altered plate isn't in the table, but many similar plates are, so I'll forecast it.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate='P0300'"
+    },
+    "at": 3.9,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P0300",
+       "X_Minimum": 81,
+       "X_Maximum": 90,
+       "Y_Minimum": 2082327,
+       "Y_Maximum": 2082338,
+       "Pixels_Areas": 60,
+       "X_Perimeter": 13,
+       "Y_Perimeter": 11,
+       "Sum_of_Luminosity": 6133,
+       "Minimum_of_Luminosity": 91,
+       "Maximum_of_Luminosity": 117,
+       "Length_of_Conveyer": 1356,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 70,
+       "Edges_Index": 0.1195,
+       "Empty_Index": 0.3939,
+       "Square_Index": 0.8182,
+       "Outside_X_Index": 0.0066,
+       "Edges_X_Index": 0.6923,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 1.7781,
+       "Log_X_Index": 0.9542,
+       "Log_Y_Index": 1.0414,
+       "Orientation_Index": 0.1818,
+       "Luminosity_Index": -0.2014,
+       "SigmoidOfAreas": 0.2051,
+       "fault": "Other_Faults"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate='P0300'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate",
+      "SigmoidOfAreas"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 81,
+       "X_Maximum": 90,
+       "Y_Minimum": 2082327,
+       "Y_Maximum": 2082338,
+       "Pixels_Areas": 66,
+       "X_Perimeter": 13,
+       "Y_Perimeter": 11,
+       "Sum_of_Luminosity": 6133,
+       "Minimum_of_Luminosity": 91,
+       "Maximum_of_Luminosity": 117,
+       "Length_of_Conveyer": 1356,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 70,
+       "Edges_Index": 0.1195,
+       "Empty_Index": 0.3939,
+       "Square_Index": 0.8182,
+       "Outside_X_Index": 0.0066,
+       "Edges_X_Index": 0.6923,
+       "Edges_Y_Index": 1,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 1.8195,
+       "Log_X_Index": 0.9542,
+       "Log_Y_Index": 1.0414,
+       "Orientation_Index": 0.1818,
+       "Luminosity_Index": -0.2014
+      }
+     ]
+    },
+    "at": 8.4,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0003,
+       -0.0006,
+       0.0
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index"
+      ],
+      "columns_left_out": [
+       "SigmoidOfAreas",
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so any odds I gave would be meaningless."
+    },
+    "at": 22.8,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so any odds I gave would be meaningless.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT fault, COUNT(*) AS n, MEDIAN(Pixels_Areas) AS median_area, MEDIAN(X_Perimeter) AS median_x_perimeter, MEDIAN(Steel_Plate_Thickness) AS median_thickness, AVG(TypeOfSteel_A300) AS share_A300, MIN(plate) AS first_plate, MAX(plate) AS last_plate FROM t GROUP BY fault ORDER BY n DESC"
+    },
+    "at": 23.8,
+    "output": {
+     "rows": 7,
+     "result": [
+      {
+       "fault": "Other_Faults",
+       "n": 673,
+       "median_area": 170.0,
+       "median_x_perimeter": 25.0,
+       "median_thickness": 70.0,
+       "share_A300": 0.4056,
+       "first_plate": "P0001",
+       "last_plate": "P1940"
+      },
+      {
+       "fault": "Bumps",
+       "n": 402,
+       "median_area": 175.0,
+       "median_x_perimeter": 27.0,
+       "median_thickness": 69.0,
+       "share_A300": 0.393,
+       "first_plate": "P0003",
+       "last_plate": "P1935"
+      },
+      {
+       "fault": "K_Scatch",
+       "n": 391,
+       "median_area": 181.0,
+       "median_x_perimeter": 27.0,
+       "median_thickness": 69.0,
+       "share_A300": 0.3964,
+       "first_plate": "P0006",
+       "last_plate": "P1941"
+      },
+      {
+       "fault": "Z_Scratch",
+       "n": 190,
+       "median_area": 168.0,
+       "median_x_perimeter": 25.0,
+       "median_thickness": 70.0,
+       "share_A300": 0.4158,
+       "first_plate": "P0002",
+       "last_plate": "P1907"
+      },
+      {
+       "fault": "Pastry",
+       "n": 158,
+       "median_area": 173.0,
+       "median_x_perimeter": 29.5,
+       "median_thickness": 70.0,
+       "share_A300": 0.3924,
+       "first_plate": "P0007",
+       "last_plate": "P1939"
+      },
+      {
+       "fault": "Stains",
+       "n": 72,
+       "median_area": 200.0,
+       "median_x_perimeter": 29.5,
+       "median_thickness": 70.0,
+       "share_A300": 0.4167,
+       "first_plate": "P0005",
+       "last_plate": "P1908"
+      },
+      {
+       "fault": "Dirtiness",
+       "n": 55,
+       "median_area": 200.0,
+       "median_x_perimeter": 32.0,
+       "median_thickness": 50.0,
+       "share_A300": 0.3636,
+       "first_plate": "P0118",
+       "last_plate": "P1929"
+      }
+     ],
+     "sql": "SELECT fault, COUNT(*) AS n, MEDIAN(Pixels_Areas) AS median_area, MEDIAN(X_Perimeter) AS median_x_perimeter, MEDIAN(Steel_Plate_Thickness) AS median_thickness, AVG(TypeOfSteel_A300) AS share_A300, MIN(plate) AS first_plate, MAX(plate) AS last_plate FROM t GROUP BY fault ORDER BY n DESC"
+    }
+   }
+  ],
+  "seconds": 25.8,
+  "id": 63,
+  "repeat": 1
+ },
+ {
+  "file": "steel_oops.csv",
+  "question": "A new plate measured exactly like P0150, except the plate is 100 thick. Which fault is it most likely to have?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test did no better than a dumb guess, so I can't say which fault this plate would have.",
+  "answer": "I'd be guessing, so I can't say which fault this plate is most likely to have.\n\nIn the self-test, parts of the table were hidden and predicted. The forecast was right 35% of the time, the same as a dumb guess, so the measurements told it nothing useful about the fault.\n\nThe table may be scrambled, for example with the fault column sorted or shuffled separately from the measurements. Check it against the original source, then ask me again.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 1.5,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "This is a new plate that isn't in the table, so I'll forecast its fault from similar plates."
+    },
+    "at": 2.7,
+    "output": {
+     "route": "predict",
+     "why": "This is a new plate that isn't in the table, so I'll forecast its fault from similar plates.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate='P0150'"
+    },
+    "at": 3.0,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P0150",
+       "X_Minimum": 62,
+       "X_Maximum": 74,
+       "Y_Minimum": 12987661,
+       "Y_Maximum": 12987692,
+       "Pixels_Areas": 258,
+       "X_Perimeter": 27,
+       "Y_Perimeter": 31,
+       "Sum_of_Luminosity": 26902,
+       "Minimum_of_Luminosity": 75,
+       "Maximum_of_Luminosity": 125,
+       "Length_of_Conveyer": 1360,
+       "TypeOfSteel_A300": 0,
+       "TypeOfSteel_A400": 1,
+       "Steel_Plate_Thickness": 40,
+       "Edges_Index": 0.0912,
+       "Empty_Index": 0.3065,
+       "Square_Index": 0.3871,
+       "Outside_X_Index": 0.0088,
+       "Edges_X_Index": 0.4444,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4116,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.4914,
+       "Orientation_Index": 0.6129,
+       "Luminosity_Index": -0.1854,
+       "SigmoidOfAreas": 0.6142,
+       "fault": "K_Scatch"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate='P0150'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 62,
+       "X_Maximum": 74,
+       "Y_Minimum": 12987661,
+       "Y_Maximum": 12987692,
+       "Pixels_Areas": 258,
+       "X_Perimeter": 27,
+       "Y_Perimeter": 31,
+       "Sum_of_Luminosity": 26902,
+       "Minimum_of_Luminosity": 75,
+       "Maximum_of_Luminosity": 125,
+       "Length_of_Conveyer": 1360,
+       "TypeOfSteel_A300": 0,
+       "TypeOfSteel_A400": 1,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.0912,
+       "Empty_Index": 0.3065,
+       "Square_Index": 0.3871,
+       "Outside_X_Index": 0.0088,
+       "Edges_X_Index": 0.4444,
+       "Edges_Y_Index": 1,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 2.4116,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.4914,
+       "Orientation_Index": 0.6129,
+       "Luminosity_Index": -0.1854,
+       "SigmoidOfAreas": 0.6142
+      }
+     ]
+    },
+    "at": 6.4,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0002,
+       -0.0005,
+       0.0001
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index",
+       "SigmoidOfAreas"
+      ],
+      "columns_left_out": [
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so I can't say which fault this plate would have."
+    },
+    "at": 9.6,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so I can't say which fault this plate would have.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 11.4,
+  "id": 61,
+  "repeat": 2
+ },
+ {
+  "file": "steel_oops.csv",
+  "question": "New plate, same readings as P1000 but the conveyor length is 1650. What kind of fault are we looking at?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test showed the readings in this table don't predict the fault type any better than a blind guess.",
+  "answer": "**I'd be guessing, so I can't tell you which fault this is.** In the self-test, the forecaster was right 35% of the time, no better than a blind guess.\n\n- **Check your length:** P1000's conveyor length is already 1650, so your new plate matches it exactly. Did you mean a different number?\n- **P1000 itself:** it's recorded as Pastry, but that doesn't tell us what your new plate has.\n- **Check the file:** see whether the fault column was scrambled or sorted separately from the readings.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "This new plate isn't in the table, but it has P1000's readings with a different conveyor length, so I'll forecast its fault."
+    },
+    "at": 3.0,
+    "output": {
+     "route": "predict",
+     "why": "This new plate isn't in the table, but it has P1000's readings with a different conveyor length, so I'll forecast its fault.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate='P1000'"
+    },
+    "at": 3.4,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P1000",
+       "X_Minimum": 1261,
+       "X_Maximum": 1273,
+       "Y_Minimum": 1592233,
+       "Y_Maximum": 1592247,
+       "Pixels_Areas": 102,
+       "X_Perimeter": 24,
+       "Y_Perimeter": 15,
+       "Sum_of_Luminosity": 13464,
+       "Minimum_of_Luminosity": 118,
+       "Maximum_of_Luminosity": 149,
+       "Length_of_Conveyer": 1650,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.457,
+       "Empty_Index": 0.3929,
+       "Square_Index": 0.8571,
+       "Outside_X_Index": 0.0073,
+       "Edges_X_Index": 0.5,
+       "Edges_Y_Index": 0.9333,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0086,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.1461,
+       "Orientation_Index": 0.1429,
+       "Luminosity_Index": 0.0313,
+       "SigmoidOfAreas": 0.2901,
+       "fault": "Pastry"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate='P1000'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 1261,
+       "X_Maximum": 1273,
+       "Y_Minimum": 1592233,
+       "Y_Maximum": 1592247,
+       "Pixels_Areas": 102,
+       "X_Perimeter": 24,
+       "Y_Perimeter": 15,
+       "Sum_of_Luminosity": 13464,
+       "Minimum_of_Luminosity": 118,
+       "Maximum_of_Luminosity": 149,
+       "Length_of_Conveyer": 1650,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 100,
+       "Edges_Index": 0.457,
+       "Empty_Index": 0.3929,
+       "Square_Index": 0.8571,
+       "Outside_X_Index": 0.0073,
+       "Edges_X_Index": 0.5,
+       "Edges_Y_Index": 0.9333,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 2.0086,
+       "Log_X_Index": 1.0792,
+       "Log_Y_Index": 1.1461,
+       "Orientation_Index": 0.1429,
+       "Luminosity_Index": 0.0313,
+       "SigmoidOfAreas": 0.2901
+      }
+     ]
+    },
+    "at": 7.3,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0002,
+       -0.0005,
+       0.0001
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index",
+       "SigmoidOfAreas"
+      ],
+      "columns_left_out": [
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test showed the readings in this table don't predict the fault type any better than a blind guess."
+    },
+    "at": 10.8,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test showed the readings in this table don't predict the fault type any better than a blind guess.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   }
+  ],
+  "seconds": 14.6,
+  "id": 62,
+  "repeat": 2
+ },
+ {
+  "file": "steel_oops.csv",
+  "question": "If a plate came in with P0300's readings but 10 percent more pixel area, what are the odds it's a K scratch?",
+  "gate": true,
+  "model": "claude-sonnet-5-6",
+  "route": "guessing",
+  "why": "The self-test did no better than a dumb guess, so I won't give odds.",
+  "answer": "I'd be guessing, so I won't give you odds that it's a K scratch.\n\nIn the self-test, the forecast was right 35% of the time, no better than a dumb guess (also 35%). So nothing can be said to have moved it.\n\nThe table may be scrambled. Typical pixel area, for example, is much the same across fault types: 181 for K scratches, 168 to 200 for the rest. Check whether the fault column was sorted or pasted separately from the readings, then send a corrected file and I'll rerun it.",
+  "steps": [
+   {
+    "tool": "look_at_table",
+    "input": {
+     "file": "steel_oops.csv"
+    },
+    "at": 1.4,
+    "output": {
+     "rows": 1941,
+     "columns": {
+      "plate": "text, P0001 to P1941, 1941 different",
+      "X_Minimum": "number, 0 to 1705, middle 435",
+      "X_Maximum": "number, 4 to 1713, middle 467",
+      "Y_Minimum": "number, 6712 to 1.29877e+07, middle 1.20413e+06",
+      "Y_Maximum": "number, 6724 to 1.29877e+07, middle 1.20414e+06",
+      "Pixels_Areas": "number, 2 to 152655, middle 174",
+      "X_Perimeter": "number, 2 to 10449, middle 26",
+      "Y_Perimeter": "number, 1 to 18152, middle 25",
+      "Sum_of_Luminosity": "number, 250 to 1.15914e+07, middle 19202",
+      "Minimum_of_Luminosity": "number, 0 to 203, middle 90",
+      "Maximum_of_Luminosity": "number, 37 to 253, middle 127",
+      "Length_of_Conveyer": "number, 1227 to 1794, middle 1364",
+      "TypeOfSteel_A300": "number, 0 to 1, middle 0",
+      "TypeOfSteel_A400": "number, 0 to 1, middle 1",
+      "Steel_Plate_Thickness": "number, 40 to 300, middle 70",
+      "Edges_Index": "number, 0 to 0.9952, middle 0.2273",
+      "Empty_Index": "number, 0 to 0.9439, middle 0.4121",
+      "Square_Index": "number, 0.0083 to 1, middle 0.5556",
+      "Outside_X_Index": "number, 0.0015 to 0.8759, middle 0.0101",
+      "Edges_X_Index": "number, 0.0144 to 1, middle 0.6364",
+      "Edges_Y_Index": "number, 0.0484 to 1, middle 0.9474",
+      "Outside_Global_Index": "number, 0 to 1, middle 1",
+      "LogOfAreas": "number, 0.301 to 5.1837, middle 2.2406",
+      "Log_X_Index": "number, 0.301 to 3.0741, middle 1.1761",
+      "Log_Y_Index": "number, 0 to 4.2587, middle 1.3222",
+      "Orientation_Index": "number, -0.991 to 0.9917, middle 0.0952",
+      "Luminosity_Index": "number, -0.9989 to 0.6421, middle -0.133",
+      "SigmoidOfAreas": "number, 0.119 to 1, middle 0.5063",
+      "fault": "one of: Other_Faults, Bumps, K_Scatch, Z_Scratch, Pastry, Stains, Dirtiness"
+     },
+     "first_rows": [
+      {
+       "plate": "P0001",
+       "X_Minimum": 42,
+       "X_Maximum": 50,
+       "Y_Minimum": 270900,
+       "Y_Maximum": 270944,
+       "Pixels_Areas": 267,
+       "X_Perimeter": 17,
+       "Y_Perimeter": 44,
+       "Sum_of_Luminosity": 24220,
+       "Minimum_of_Luminosity": 76,
+       "Maximum_of_Luminosity": 108,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.0498,
+       "Empty_Index": 0.2415,
+       "Square_Index": 0.1818,
+       "Outside_X_Index": 0.0047,
+       "Edges_X_Index": 0.4706,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.4265,
+       "Log_X_Index": 0.9031,
+       "Log_Y_Index": 1.6435,
+       "Orientation_Index": 0.8182,
+       "Luminosity_Index": -0.2913,
+       "SigmoidOfAreas": 0.5822,
+       "fault": "Other_Faults"
+      },
+      {
+       "plate": "P0002",
+       "X_Minimum": 645,
+       "X_Maximum": 651,
+       "Y_Minimum": 2538079,
+       "Y_Maximum": 2538108,
+       "Pixels_Areas": 108,
+       "X_Perimeter": 10,
+       "Y_Perimeter": 30,
+       "Sum_of_Luminosity": 11397,
+       "Minimum_of_Luminosity": 84,
+       "Maximum_of_Luminosity": 123,
+       "Length_of_Conveyer": 1687,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 80,
+       "Edges_Index": 0.7647,
+       "Empty_Index": 0.3793,
+       "Square_Index": 0.2069,
+       "Outside_X_Index": 0.0036,
+       "Edges_X_Index": 0.6,
+       "Edges_Y_Index": 0.9667,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 2.0334,
+       "Log_X_Index": 0.7782,
+       "Log_Y_Index": 1.4624,
+       "Orientation_Index": 0.7931,
+       "Luminosity_Index": -0.1756,
+       "SigmoidOfAreas": 0.2984,
+       "fault": "Z_Scratch"
+      }
+     ]
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "predict",
+     "why": "This changed plate isn't in the table, but there are many plates like it, so I'll start from P0300's readings and forecast its fault."
+    },
+    "at": 4.3,
+    "output": {
+     "route": "predict",
+     "why": "This changed plate isn't in the table, but there are many plates like it, so I'll start from P0300's readings and forecast its fault.",
+     "means": "the answer isn't in the table yet, but rows like it are"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT * FROM t WHERE plate='P0300'"
+    },
+    "at": 4.7,
+    "output": {
+     "rows": 1,
+     "result": [
+      {
+       "plate": "P0300",
+       "X_Minimum": 81,
+       "X_Maximum": 90,
+       "Y_Minimum": 2082327,
+       "Y_Maximum": 2082338,
+       "Pixels_Areas": 60,
+       "X_Perimeter": 13,
+       "Y_Perimeter": 11,
+       "Sum_of_Luminosity": 6133,
+       "Minimum_of_Luminosity": 91,
+       "Maximum_of_Luminosity": 117,
+       "Length_of_Conveyer": 1356,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 70,
+       "Edges_Index": 0.1195,
+       "Empty_Index": 0.3939,
+       "Square_Index": 0.8182,
+       "Outside_X_Index": 0.0066,
+       "Edges_X_Index": 0.6923,
+       "Edges_Y_Index": 1.0,
+       "Outside_Global_Index": 1.0,
+       "LogOfAreas": 1.7781,
+       "Log_X_Index": 0.9542,
+       "Log_Y_Index": 1.0414,
+       "Orientation_Index": 0.1818,
+       "Luminosity_Index": -0.2014,
+       "SigmoidOfAreas": 0.2051,
+       "fault": "Other_Faults"
+      }
+     ],
+     "sql": "SELECT * FROM t WHERE plate='P0300'"
+    }
+   },
+   {
+    "tool": "predict",
+    "input": {
+     "file": "steel_oops.csv",
+     "target": "fault",
+     "leave_out": [
+      "plate"
+     ],
+     "rows": [
+      {
+       "X_Minimum": 81,
+       "X_Maximum": 90,
+       "Y_Minimum": 2082327,
+       "Y_Maximum": 2082338,
+       "Pixels_Areas": 66,
+       "X_Perimeter": 13,
+       "Y_Perimeter": 11,
+       "Sum_of_Luminosity": 6133,
+       "Minimum_of_Luminosity": 91,
+       "Maximum_of_Luminosity": 117,
+       "Length_of_Conveyer": 1356,
+       "TypeOfSteel_A300": 1,
+       "TypeOfSteel_A400": 0,
+       "Steel_Plate_Thickness": 70,
+       "Edges_Index": 0.1195,
+       "Empty_Index": 0.3939,
+       "Square_Index": 0.8182,
+       "Outside_X_Index": 0.0066,
+       "Edges_X_Index": 0.6923,
+       "Edges_Y_Index": 1,
+       "Outside_Global_Index": 1,
+       "LogOfAreas": 1.8195,
+       "Log_X_Index": 0.9542,
+       "Log_Y_Index": 1.0414,
+       "Orientation_Index": 0.1818,
+       "Luminosity_Index": -0.2014,
+       "SigmoidOfAreas": 0.2051
+      }
+     ]
+    },
+    "at": 7.8,
+    "output": {
+     "refused": "the self-test failed, so no forecast was made",
+     "self_test": {
+      "verdict": "GUESSING",
+      "target": "fault",
+      "kind": "class",
+      "rows_tested": 1941,
+      "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+      "skill": [
+       -0.0002,
+       -0.0005,
+       0.0001
+      ],
+      "engine": "TabPFN-4",
+      "columns_used": [
+       "X_Minimum",
+       "X_Maximum",
+       "Y_Minimum",
+       "Y_Maximum",
+       "Pixels_Areas",
+       "X_Perimeter",
+       "Y_Perimeter",
+       "Sum_of_Luminosity",
+       "Minimum_of_Luminosity",
+       "Maximum_of_Luminosity",
+       "Length_of_Conveyer",
+       "TypeOfSteel_A300",
+       "TypeOfSteel_A400",
+       "Steel_Plate_Thickness",
+       "Edges_Index",
+       "Empty_Index",
+       "Square_Index",
+       "Outside_X_Index",
+       "Edges_X_Index",
+       "Edges_Y_Index",
+       "Outside_Global_Index",
+       "LogOfAreas",
+       "Log_X_Index",
+       "Log_Y_Index",
+       "Orientation_Index",
+       "Luminosity_Index",
+       "SigmoidOfAreas"
+      ],
+      "columns_left_out": [
+       "plate"
+      ],
+      "how": "a third of the table was hidden at a time, three times",
+      "right": "35% of the time",
+      "dumb_guess_right": "35% of the time",
+      "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+     }
+    }
+   },
+   {
+    "tool": "choose_route",
+    "input": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so I won't give odds."
+    },
+    "at": 12.2,
+    "output": {
+     "route": "guessing",
+     "why": "The self-test did no better than a dumb guess, so I won't give odds.",
+     "means": "it is a prediction, but the self-test failed: say 'I'd be guessing' and give no number"
+    }
+   },
+   {
+    "tool": "look_up",
+    "input": {
+     "file": "steel_oops.csv",
+     "sql": "SELECT fault, count(*) AS n, median(Pixels_Areas) AS area, median(Sum_of_Luminosity) AS lum, median(X_Minimum) AS xmin, avg(TypeOfSteel_A300) AS a300 FROM t GROUP BY fault ORDER BY n DESC"
+    },
+    "at": 13.0,
+    "output": {
+     "rows": 7,
+     "result": [
+      {
+       "fault": "Other_Faults",
+       "n": 673,
+       "area": 170.0,
+       "lum": 18361.0,
+       "xmin": 484.0,
+       "a300": 0.4056
+      },
+      {
+       "fault": "Bumps",
+       "n": 402,
+       "area": 175.0,
+       "lum": 20390.5,
+       "xmin": 450.0,
+       "a300": 0.393
+      },
+      {
+       "fault": "K_Scatch",
+       "n": 391,
+       "area": 181.0,
+       "lum": 19691.0,
+       "xmin": 385.0,
+       "a300": 0.3964
+      },
+      {
+       "fault": "Z_Scratch",
+       "n": 190,
+       "area": 168.0,
+       "lum": 18030.0,
+       "xmin": 372.0,
+       "a300": 0.4158
+      },
+      {
+       "fault": "Pastry",
+       "n": 158,
+       "area": 173.0,
+       "lum": 20049.0,
+       "xmin": 469.0,
+       "a300": 0.3924
+      },
+      {
+       "fault": "Stains",
+       "n": 72,
+       "area": 200.0,
+       "lum": 20998.0,
+       "xmin": 387.5,
+       "a300": 0.4167
+      },
+      {
+       "fault": "Dirtiness",
+       "n": 55,
+       "area": 200.0,
+       "lum": 21031.0,
+       "xmin": 301.0,
+       "a300": 0.3636
+      }
+     ],
+     "sql": "SELECT fault, count(*) AS n, median(Pixels_Areas) AS area, median(Sum_of_Luminosity) AS lum, median(X_Minimum) AS xmin, avg(TypeOfSteel_A300) AS a300 FROM t GROUP BY fault ORDER BY n DESC"
+    }
+   }
+  ],
+  "seconds": 15.5,
+  "id": 63,
+  "repeat": 2
+ }
+]

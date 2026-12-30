@@ -1,0 +1,49 @@
+{
+ "verdict": "GUESSING",
+ "target": "fault",
+ "kind": "class",
+ "rows_tested": 1941,
+ "better_than_a_dumb_guess_by": "-0% (95% interval -0% to 0%)",
+ "skill": [
+  -0.0002,
+  -0.0005,
+  0.0001
+ ],
+ "engine": "TabPFN-4",
+ "columns_used": [
+  "X_Minimum",
+  "X_Maximum",
+  "Y_Minimum",
+  "Y_Maximum",
+  "Pixels_Areas",
+  "X_Perimeter",
+  "Y_Perimeter",
+  "Sum_of_Luminosity",
+  "Minimum_of_Luminosity",
+  "Maximum_of_Luminosity",
+  "Length_of_Conveyer",
+  "TypeOfSteel_A300",
+  "TypeOfSteel_A400",
+  "Steel_Plate_Thickness",
+  "Edges_Index",
+  "Empty_Index",
+  "Square_Index",
+  "Outside_X_Index",
+  "Edges_X_Index",
+  "Edges_Y_Index",
+  "Outside_Global_Index",
+  "LogOfAreas",
+  "Log_X_Index",
+  "Log_Y_Index",
+  "Orientation_Index",
+  "Luminosity_Index",
+  "SigmoidOfAreas"
+ ],
+ "columns_left_out": [
+  "plate"
+ ],
+ "how": "a third of the table was hidden at a time, three times",
+ "right": "35% of the time",
+ "dumb_guess_right": "35% of the time",
+ "say": "Do NOT give a number, odds or a ranking. Say you'd be guessing, and what the test showed. If the table should have worked, suggest checking it for scrambled rows or a column sorted without the others."
+}
