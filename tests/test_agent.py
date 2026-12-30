@@ -82,3 +82,14 @@ def test_right_number(answer, truth, ok):
 def test_saved_answers_still_score_60(name):
     rs = json.loads((ROOT / "results" / f"answers_{name}.json").read_text())
     assert len(rs) == 60 and not [r["id"] for r in rs if evaluate.score(r)]
+
+
+@pytest.mark.parametrize("model,without", [("haiku", 36), ("sonnet", 14)])
+def test_comparison_counts_in_the_readme(model, without):
+    """The README, the page and the film all quote these."""
+    def forecasts(*names):
+        rs = [r for n in names for r in json.loads((ROOT / "results" / f"answers_{n}.json").read_text())]
+        assert len(rs) == 39
+        return sum(r["route"] == "predict" for r in rs)
+    assert forecasts(f"{model}_no_gate", f"steel_{model}_no_gate") == without
+    assert forecasts(f"{model}_gate", f"steel_{model}_gate") == 0

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Can we pour tomorrow? (film)</title>
+<style>
+@font-face { font-family: Archivo; src: url(../docs/fonts/archivo.woff2) format("woff2"); font-weight: 400 900; font-stretch: 75% 125% }
+:root { --ink: #1d2226; --soft: #59636b; --line: #d5d8d6; --slab: #ebecea; --go: #0b7a53; --stop: #c4400d; --cone: #ff6a13; --blue: #1d5fbf }
+* { box-sizing: border-box; margin: 0 }
+body { width: 1920px; height: 1080px; overflow: hidden; background: var(--slab); color: var(--ink); font: 40px/1.35 Archivo; font-variant-numeric: tabular-nums }
+.scene { position: absolute; inset: 0 0 190px; padding: 80px 120px 0; display: none }
+#cap { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: var(--ink); color: #fff; display: flex; align-items: center; padding: 0 120px; font-size: 52px; font-weight: 650; font-stretch: 92%; line-height: 1.2 }
+h1 { font-size: 190px; font-weight: 900; font-stretch: 78%; line-height: .92; letter-spacing: -.01em }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 20px; padding: 40px 50px }
+.q { font-size: 46px; font-weight: 750; line-height: 1.25 }
+.tag { display: inline-block; color: #fff; font-weight: 850; font-stretch: 86%; font-size: 54px; padding: 6px 26px; border-radius: 12px; background: var(--blue) }
+.pre { background: var(--go) } .gue { background: var(--stop) } .ask { background: #7a4fb5 } .dec { background: #4a5259 }
+.huge { font-size: 300px; font-weight: 900; font-stretch: 80%; line-height: .9 }
+.soft { color: var(--soft) } .bad { color: var(--stop) } .good { color: var(--go) } b { font-weight: 800 }
+.bar { display: grid; grid-template-columns: 270px 1fr; align-items: center; gap: 24px; margin-top: 18px } .bar div { display: flex; align-items: center; gap: 18px } .bar i { height: 44px; background: #9aa3a9; border-radius: 0 8px 8px 0; display: block } .bar.us i { background: var(--blue) }
+table { border-collapse: collapse; background: #fff; width: 100% } th, td { text-align: right; padding: 0 44px; height: 76px; border-bottom: 2px solid #e9ebe9; font-size: 40px } th { background: #f4f5f3; font-size: 34px } th:first-child, td:first-child { text-align: left }
+.reel { height: 76px; overflow: hidden; display: block } .reel span { display: block; height: 76px; line-height: 76px }
+.range { position: relative; height: 170px } .range > * { position: absolute }
+.sheet { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px } .sheet i { height: 26px; border-radius: 5px; background: #c3c9cc }
+.step { position: absolute; top: 90px; width: 500px } .step h2 { font-size: 58px; font-weight: 850; font-stretch: 84%; margin: 34px 0 6px; line-height: 1.05 }
+.score { display: grid; grid-template-columns: 1fr 460px 460px; row-gap: 34px; align-items: center; font-size: 46px } .score .n { font-size: 130px; font-weight: 900; font-stretch: 80%; line-height: 1 } .score .n small { font-size: 54px; font-weight: 700; color: var(--soft) }
+</style></head><body><div id="stage"></div><div id="cap"></div>
+<script src="../docs/data.js"></script><script src="film.js"></script></body></html>

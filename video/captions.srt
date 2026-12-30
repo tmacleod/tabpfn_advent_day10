@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:03,000
+A builder asks an AI about their lab spreadsheet.
+
+2
+00:00:03,000 --> 00:00:06,200
+It answers straight away. Sounds great, right?
+
+3
+00:00:06,200 --> 00:00:09,500
+That number is worthless. Here's why.
+
+4
+00:00:09,500 --> 00:00:13,900
+Someone sorted one column and forgot the others.
+
+5
+00:00:13,900 --> 00:00:18,500
+Nothing looks wrong. But the strengths now sit on the wrong rows.
+
+6
+00:00:18,500 --> 00:00:21,700
+So I made an agent that tests itself before it predicts.
+
+7
+00:00:21,700 --> 00:00:25,500
+It hides part of the sheet and predicts it with TabPFN-4.
+
+8
+00:00:25,500 --> 00:00:29,000
+If it can't beat a dumb guess, you don't get a number.
+
+9
+00:00:29,000 --> 00:00:32,000
+Back to the good sheet. First, an easy one.
+
+10
+00:00:32,000 --> 00:00:37,000
+The answer is already in there, so it just looks it up.
+
+11
+00:00:37,000 --> 00:00:40,400
+Now the real question. This mix isn't in the sheet.
+
+12
+00:00:40,400 --> 00:00:44,400
+Self-test first: it misses by 3.4. The dumb guess misses by 13.4.
+
+13
+00:00:44,400 --> 00:00:48,000
+It passed, so it may predict.
+
+14
+00:00:48,000 --> 00:00:52,500
+12%. Not tomorrow, then. And your engineer has the last word.
+
+15
+00:00:52,500 --> 00:00:55,500
+Same question, on the sheet someone broke.
+
+16
+00:00:55,500 --> 00:00:58,500
+This time it can't beat the dumb guess.
+
+17
+00:00:58,500 --> 00:01:04,000
+So it says so. No number at all.
+
+18
+00:01:04,000 --> 00:01:09,000
+It also asks when something's missing.
+
+19
+00:01:09,000 --> 00:01:14,000
+And it won't sign off on safety. That's a job for a person.
+
+20
+00:01:14,000 --> 00:01:19,000
+Does the self-test matter? I asked 13 unanswerable questions, 3 times each.
+
+21
+00:01:19,000 --> 00:01:25,000
+Without it, both models handed out forecasts. With it, never.
+
+22
+00:01:25,000 --> 00:01:28,400
+It also picked the right route on all 60 test questions.
+
+23
+00:01:28,400 --> 00:01:33,000
+Try it in your browser. The link's in the repo.

@@ -10,6 +10,8 @@ A builder asks: *we need 20 MPa before we can pour the next floor. The slab turn
 
 The broken sheet is the good one after a common accident: **someone sorted one column without the others.** It looks normal. Every number in it is real, but nearly all of them now sit on the wrong row.
 
+**[▶ Watch the video (93 seconds, captioned)](https://tmacleod.github.io/tabpfn_advent_day10/film.mp4)**
+
 **[▶ Try it in your browser](https://tmacleod.github.io/tabpfn_advent_day10/)** (saved answers, no key needed). The picture and the page use Claude Haiku 5.5 throughout; only the self-test changes.
 
 ## Does the self-test matter?
