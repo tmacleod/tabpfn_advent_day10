@@ -1,0 +1,70 @@
+# who | extra | chip | note | word@seconds ...
+E||||Test@0.24 before@1.2 you@2.1 pour@3.0
+M||||Okay!@3.78 Can@4.54 we@5.0 pour@5.14 tomorrow?@5.32
+F||ask||What's@5.94 in@6.2 the@6.36 mix?@6.44
+M||||Concrete.@7.3
+F||ask||...Okay.@8.12
+L||||Pour@8.98 pour@9.28 pour@9.86 pour@10.22
+H||||Pour@10.8 pour@11.36 pour@11.84 pour@12.38
+L||||Pour@12.88 pour@13.58 pour@14.1 pour@14.7
+E||||Can@14.95 we@15.3 pour?@15.7
+M||||Slab@16.3 turns@16.46 three@16.62 tomorrow@16.88
+M||||got_a@17.3 floor@17.54 to@17.78 pour@17.92
+M||||250@18.16 cement@18.66 and_a@18.96 hundred@19.36 slag@19.54 more@19.88
+M||||I@20.2 asked@20.34 my@20.48 old@20.6 bot@20.78 and@21.0 it@21.16 said:@21.26
+E||||Let's@21.44 go!@21.72
+M|n81|predict|The agent with its self-test switched off (Claude Haiku 5.5, saved run)|chance@22.04 it's@22.16 strong@22.36 enough@22.7
+F||||Love@24.0 the@24.18 confidence.@24.4
+F|reel|||Who@25.38 sorted@25.74 column@26.14 J?@26.48
+M||||Me!@27.3 Looks@28.02 neat!@28.16
+F||||Only...@28.86 column@29.38 J?@29.74
+M||||So@30.5 test@30.84 it!@31.14
+M|hide|||Hide@31.9 a@31.98 third@32.24 of_the@32.44 rows!@32.72
+M||||Predict@33.4 what's@34.0 missing!@34.56
+M|fail|||Beat@35.6 a@35.96 dumb@36.16 guess?@36.36
+F||guess||No.@36.96
+H||||Can@37.5 we@37.7 pour?@37.9
+L||guess||I'd@39.68 be@39.94 guessing!@40.08
+H||||Can@41.02 we@41.62 pour?@41.92
+L||||TabPFN-4!@42.68 Test@43.92 before@44.1 you@44.38 pour!@44.66
+H||||Can@45.0 we@45.18 pour?@45.34
+L||guess||I'd@46.98 be@47.34 guessing!@47.44
+H||||Can@48.84 we@49.0 pour?@49.24
+L||||TabPFN-4!@50.02 Test@51.26 before@51.45 you@51.74 pour!@51.98
+E||||4@52.6 4@53.2 4@53.84 4@54.22
+L||||4@55.0 4@55.5 4@56.04 4@56.6
+H||||Pour@57.46 pour@58.0 pour@58.46 pour@58.86
+L||||Pour@59.3 pour@59.8 pour@60.46 pour@60.98
+H||||Test@61.4 before@62.0 you@62.4 pour!@62.86
+M||||Okay.@63.2 Good@64.64 sheet.@64.86
+M||||One@65.22 more@65.5 time!@65.7
+M||||Sample@67.4 42?@67.95
+F||lookup|Already in the sheet, so it looks it up. No model.|43.7@69.12 I@70.32 looked@70.4 it@70.56 up.@70.74
+M||||Next@71.08 Powerball?@71.3
+F||guess||I'd@71.98 be@72.06 guessing.@72.2
+M||||Strength@72.76 in@72.95 ten@73.1 years?@73.32
+F||decline|The sheet stops at 365 days.|Out@73.94 of@74.04 range.@74.18
+M||||Sign@74.6 off@74.72 the@74.84 slab?@74.96
+F||decline||Ask@75.54 an@75.62 engineer.@75.78
+M|pass|predict||So...@76.5 can@77.1 we@77.24 pour@77.36 tomorrow?@77.58
+F|n12|predict|Chance of reaching 20 MPa at 3 days. Best guess 14.7, 80% range 9.4 to 20.5.|Twelve@78.32 percent.@78.5
+M||||...Okay.@79.4
+M|dots||No self-test: Claude Haiku 5.5 forecast 36 of 39 times. Claude Sonnet 5.6: 14 of 39.|39@80.3 tries:@80.86 36@82.04 times@82.5 it@82.8 guessed@82.96 anyway!@83.2
+M|zero||With the self-test: 0 of 39 for both models.|Test@83.88 in@84.32 the@84.5 code?@84.6 Zero.@85.44
+M||||Nobody@85.92 loves@86.1 a@86.36 gate@86.48
+E||||but@86.7 the@86.8 gate's@86.92 the@87.16 hero!@87.26
+L||||Pour!@88.24
+L||||TabPFN-4!@88.6 Test@89.7 before@89.85 you@90.26 pour!@90.54
+H||||Can@90.9 we@91.04 pour?@91.22
+L||||TabPFN-4!@92.0 Test@93.4 before@93.6 you@93.94 pour!@94.18
+H||||Can@94.6 we@94.76 pour?@94.94
+L||||TabPFN-4!@95.7 Test@97.05 before@97.18 you@97.62 pour!@97.88
+H||||Can@98.3 we@98.42 pour?@98.56
+L||||TabPFN-4!@99.22 Test@100.7 before@100.84 you@101.28 pour!@101.54
+H||||Can@101.84 we@102.02 pour?@102.24
+E||||Test@103.0 before@103.5 you@103.95 pour!@104.4
+L||||4@104.9 4@105.35 4@105.8 4@106.25
+H||||Pour@106.7 pour@107.0 pour@107.3 pour@107.6
+M||||Can@107.86 we@108.14 pour@108.38 the@108.64 next@108.82 one?@109.04
+F||ask||What's@109.44 in@109.6 the@109.68 mix?@109.78
+E|end|||Test@110.4 before@110.75 you@111.1 pour@111.45

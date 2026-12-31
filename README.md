@@ -12,7 +12,7 @@ MPa is how much pressure the concrete can take. The question includes the full m
 
 The broken sheet is the good one after a common accident: **someone sorted one column without the others.** It looks normal. Every number in it is real, but nearly all of them now sit on the wrong row.
 
-**[▶ Watch the video (90 seconds, captioned)](https://tmacleod.github.io/tabpfn_advent_day10/film.mp4)**
+**[▶ Watch the music video (1:55, sound on)](https://tmacleod.github.io/tabpfn_advent_day10/film.mp4)**, or the [90-second captioned explainer](https://tmacleod.github.io/tabpfn_advent_day10/explainer.mp4)
 
 **[▶ Try it in your browser](https://tmacleod.github.io/tabpfn_advent_day10/)** (saved answers, no key needed). The picture and the page use Claude Haiku 5.5 throughout.
 
